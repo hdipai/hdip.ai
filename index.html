@@ -12,7 +12,7 @@
 :root{--bg:#04070f;--bg2:#070c18;--ink:#e9f1f8;--mut:#8b9db3;--dim:#62748a;--line:rgba(160,190,230,.14);--glass:rgba(255,255,255,.035);
 --teal:#38e4d4;--pink:#ff2e7e;--vio:#9b7bff;--serif:"Instrument Serif",Georgia,serif;--sans:Geist,Inter,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px;background:var(--bg)}
+html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-weight:400;margin:0 0 .35em;line-height:1.02}
 h1,h2{font-family:var(--serif);letter-spacing:-.01em}
@@ -24,7 +24,7 @@ p{margin:0 0 1em;max-width:62ch}
 a{color:inherit}
 .mono{font-family:var(--mono);font-size:13px;letter-spacing:.02em}
 .mut{color:var(--mut)}
-.band{padding-block:clamp(72px,10vw,150px);padding-left:max(5vw,18px);padding-right:max(5vw,18px);position:relative}
+.band{padding-block:clamp(64px,7.5vw,120px);scroll-margin-top:calc(92px - clamp(64px,7.5vw,120px));padding-left:max(5vw,18px);padding-right:max(5vw,18px);position:relative}
 .in{max-width:1240px;margin:0 auto;position:relative}
 .kicker{font-family:var(--mono);font-size:13px;color:var(--teal);margin-bottom:18px;display:flex;gap:10px;align-items:center}
 .kicker::before{content:"";width:28px;height:1px;background:currentColor}
@@ -41,17 +41,32 @@ nav .lk[aria-current=page]{background:rgba(255,255,255,.07)}
 .pill.ghost{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
 @media(max-width:720px){nav .lk.opt{display:none}}
 
-.hero{min-height:max(100svh,700px);display:grid;align-items:end;padding:120px max(5vw,18px) clamp(40px,6vw,80px);position:relative;overflow:hidden;
- background:radial-gradient(60% 55% at 72% 42%,#0f2240 0%,#060b18 55%,var(--bg) 100%)}
+.hero{min-height:max(calc(100svh / var(--z,1)),680px);display:flex;flex-direction:column;align-items:center;padding:clamp(92px,13vh,130px) max(5vw,18px) 0;position:relative;overflow:hidden;
+ background:radial-gradient(60% 50% at 50% 72%,#0f2240 0%,#060b18 55%,var(--bg) 100%)}
+.hv{position:absolute;left:0;top:50%;width:100%;height:50%;object-fit:cover;object-position:50% 50%;background:transparent;opacity:0;transition:opacity 1.2s ease;pointer-events:none;
+ -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 82%,transparent 100%),linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 82%,transparent 100%),linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);mask-composite:intersect}
+.hero.vid .hv{opacity:1}
 #cv{position:absolute;inset:0;width:100%;height:100%}
-.hero .in{width:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:end;pointer-events:none}
+.hero .in{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;pointer-events:none;position:relative}
+.hero::after{content:"";display:block;flex:1 0 clamp(220px,36vh,420px)}
 .hero .in>*{pointer-events:auto}
-.hero h1{max-width:12ch;text-shadow:0 2px 30px #04070f}
-.hero .sub{display:grid;gap:22px;justify-items:start;padding-bottom:12px}
-.hero .sub p{color:#b8c7d8;font-size:17px;margin:0;max-width:44ch;text-shadow:0 1px 20px #04070f}
+.hero h1{max-width:22ch;font-size:clamp(40px,min(5.6vw,8.5vh),88px);text-shadow:0 2px 30px #04070f}
+.hero .sub{display:grid;gap:20px;justify-items:center}
+.hero h1{margin-bottom:.2em}
+.hero .sub p{color:#b8c7d8;font-size:17px;margin:0;max-width:66ch;text-shadow:0 1px 20px #04070f}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .scrollcue{position:absolute;left:50%;bottom:18px;translate:-50% 0;width:1px;height:48px;background:linear-gradient(transparent,var(--teal));opacity:.6}
-@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:clamp(44px,12vw,72px)}}
+@media(max-width:860px){.hero h1{font-size:clamp(40px,11vw,64px)}.hero::after{flex-basis:240px}}
+.hero .row{justify-content:center}
+.hero.bg{justify-content:center;padding-bottom:clamp(56px,9vh,110px)}
+.hero.bg::after{display:none}
+.hero.bg .hv{top:0;left:0;width:100%;height:100%;opacity:.92;object-fit:cover;object-position:50% 55%;
+ -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 72%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 72%,transparent 100%)}
+.hero.bg .in{z-index:1}
+.hero.bg .in::before{content:"";position:absolute;left:50%;top:50%;width:min(1200px,120%);height:150%;translate:-50% -50%;z-index:-1;pointer-events:none;
+ background:radial-gradient(closest-side,rgba(4,7,15,.78),rgba(4,7,15,.45) 55%,transparent)}
+.hero.bg .sub p{color:#d3deea}
 
 .rail{border-block:1px solid var(--line);padding:26px 0;overflow:hidden;position:relative;display:block;
  -webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
@@ -195,6 +210,52 @@ select option{background:#0b1222}
 .flag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--pink)}
 .card .pill{align-self:flex-start;margin-top:auto}
 .msg{font:13px var(--mono);color:#ffb1cc;min-height:1.2em}
+.cl{color:var(--mut);max-width:62ch;margin-top:18px}
+.cwrap{margin-top:44px;overflow-x:auto}
+.ctab{width:100%;border-collapse:collapse;font-size:15px;min-width:620px}
+.ctab thead th{font:12px var(--mono);color:var(--dim);text-align:left;padding:0 16px 12px 0;border-bottom:1px solid var(--line);font-weight:400}
+.ctab td,.ctab tbody th{padding:16px 16px 16px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400}
+.ctab tbody th{color:#fff;width:30%}
+.ctab th small{display:block;color:var(--dim);font:12px var(--mono);margin-top:4px}
+.ctab td:last-child{color:var(--mut)}
+.ctab tr.grp th{padding-top:36px;font:400 24px var(--serif);color:#fff;border-bottom:1px solid rgba(160,190,230,.3)}
+.ctab tr.grp th small{display:inline;margin-left:12px}
+.st{display:inline-flex;align-items:center;gap:8px;font:12px var(--mono);white-space:nowrap;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st.ok{color:var(--teal);border-color:rgba(56,228,212,.4)}
+.st.bi{color:var(--vio);border-color:rgba(155,123,255,.4)}
+.st.no{color:var(--dim)}
+.mlegend{display:flex;flex-wrap:wrap;gap:10px 26px;margin:30px 0 26px;color:var(--mut);font-size:14px}
+.mlegend span{display:flex;align-items:center;gap:10px}
+.mcar{position:relative}
+.mtrack{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 2px 18px;scrollbar-width:none;outline:none}
+.mtrack::-webkit-scrollbar{display:none}
+.mc{flex:0 0 clamp(260px,27%,340px);scroll-snap-align:start;border:1px solid var(--line);border-radius:20px;padding:24px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));display:flex;flex-direction:column;gap:16px;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .5s,box-shadow .5s,opacity .5s;opacity:.7}
+.mc.on{opacity:1;border-color:rgba(56,228,212,.45);box-shadow:0 20px 60px -30px rgba(56,228,212,.55);transform:translateY(-4px)}
+.mc header{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.mc h3{font:400 32px var(--serif);margin:0}.mc header span{font:12px var(--mono);color:var(--dim)}
+.mc ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.mc li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.mc li>span{font-weight:500;font-size:15px}.mc li small{display:block;font:12px var(--mono);color:var(--dim);font-weight:400;margin-top:2px}
+.mc .m{margin:auto 0 0;font-size:13.5px;color:var(--mut);padding-left:12px;border-left:3px solid #3ddc84}
+.mc .m.fell{border-left-color:var(--pink)}.mc .m.pend{border-left-color:var(--line)}
+i.st{font-style:normal}
+.st.ok{color:#3ddc84!important;border-color:rgba(61,220,132,.45)!important}
+.mc .st{flex:none}
+.mnav{position:absolute;top:auto;bottom:-50px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(4,7,15,.85);color:#fff;font-size:24px;line-height:1;cursor:pointer;backdrop-filter:blur(6px)}
+.mnav.prev{right:56px}.mnav.next{right:0}.mnav:hover{border-color:var(--teal)}
+.mdots{display:flex;gap:8px;justify-content:flex-start;align-items:center;height:44px;margin-top:4px}
+.mdots b{width:7px;height:7px;border-radius:9px;background:var(--line);transition:width .4s,background .4s}.mdots b.on{width:26px;background:var(--teal)}
+@media(max-width:860px){.mc{flex-basis:78%}.mnav{display:none}}
+#r-compat-w .ctab{font-size:14.5px}
+.mres{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px;margin-top:64px;padding-top:40px;border-top:1px solid var(--line)}
+.mres h3{font:400 30px var(--serif);margin:0 0 10px}.mres p{color:var(--mut);margin:0}
+.mres ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mres li{border:1px solid var(--line);border-radius:14px;padding:14px 16px;border-left:3px solid var(--teal)}
+.mres li.fell{border-left-color:var(--pink)}
+.mres li b{display:block;font-weight:500}.mres li span{font-size:13.5px;color:var(--mut)}
+@media(max-width:860px){.mres{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.mres ul{grid-template-columns:minmax(0,1fr)}.ctab{min-width:0}.ctab thead{display:none}.ctab tr{display:block;border-bottom:1px solid var(--line);padding:14px 0}.ctab tbody th,.ctab td{display:block;border:0;padding:4px 0;width:auto}.ctab tr.grp{border-bottom:1px solid rgba(160,190,230,.3)}}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--line)}
 .three div{padding:24px 24px 0 0}
 .three b{font:400 26px var(--serif);display:block;margin-bottom:6px}
@@ -304,7 +365,7 @@ select option{background:#0b1222}
 .fns ol{padding-left:1.2em}.fns li{margin-bottom:10px}.fns a{color:var(--teal)}
 @media(max-width:600px){.kpis{grid-template-columns:minmax(0,1fr)}.hb .r{grid-template-columns:minmax(0,1fr) 5em}.hb .t{grid-column:1/-1;grid-row:2}.v2 .ln{grid-template-columns:minmax(0,1fr) 5em}.v2 .tr{grid-column:1/-1;grid-row:2}.vid{aspect-ratio:auto;min-height:420px}}
 footer{border-top:1px solid var(--line);padding:56px max(5vw,18px) 40px;background:var(--bg)}
-footer .in{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
+footer .in{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
 footer .big{font:400 clamp(30px,3.4vw,46px)/1.05 var(--serif);margin-bottom:12px}
 footer h4{font:12.5px var(--mono);color:var(--dim);font-weight:400;margin:6px 0 12px}
 footer a.f{display:block;color:var(--mut);text-decoration:none;padding:6px 0;font-size:15px}
@@ -316,9 +377,9 @@ footer .bot{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;f
 .bt thead th:first-child{z-index:2}
 @media(max-width:600px){.bt{min-width:720px}.bt tbody th{width:130px}.bt th,.bt td{padding:12px 10px}}
 @media(max-width:1000px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.proof div:nth-child(2){border-right:0}.proof div:nth-child(3){padding-left:0}}
-@media(min-width:1800px){body{zoom:1.15}}
-@media(min-width:2400px){body{zoom:1.3}}
-@media(min-width:3000px){body{zoom:1.5}}
+@media(min-width:1800px){body{zoom:1.15;--z:1.15}}
+@media(min-width:2400px){body{zoom:1.3;--z:1.3}}
+@media(min-width:3000px){body{zoom:1.5;--z:1.5}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -332,6 +393,7 @@ footer .bot{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;f
   </a>
   <a class="lk opt" href="#how">How it works</a>
   <a class="lk opt" href="#estimate">Savings</a>
+  <a class="lk opt" href="#compat">Works with</a>
   <a class="lk opt" href="#roadmap">Roadmap</a>
   <a class="lk" href="#research" id="n-res">Research</a>
   <a class="pill" href="#install" style="min-height:44px;margin-left:6px">Install</a>
@@ -341,7 +403,7 @@ footer .bot{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;f
 <header class="hero" id="top">
   <canvas id="cv" aria-hidden="true"></canvas>
   <div class="in">
-    <h1>Same intent. <em>A fraction</em> of the tokens.</h1>
+    <h1>Same intent.<br> <em>A fraction</em> of the tokens.</h1>
     <div class="sub">
       <p>The High Density Instruction Protocol sits between you and your agents, your local models and the cloud. You work the way you already do. It sends tighter requests and proves, call by call, what that saved.</p>
       <div class="row">
@@ -442,6 +504,19 @@ footer .bot{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;f
   <div class="road" id="road"></div>
 </div></section>
 
+<section class="band" id="compat"><div class="in">
+  <div class="kicker">Works with</div>
+  <h2>Check it fits what you use<br><em>before you download.</em></h2>
+  <p class="cl">Find your model, then check where you use it: in the browser, in agent tools, or through the API. If it isn't here, HDIP won't help it yet.</p>
+  <div class="mlegend"><span><i class="st ok">Tested</i>Checked with the real service</span><span><i class="st bi">Built in</i>Ships in the app, live testing under way</span><span><i class="st no">Not yet</i>Doesn't work yet</span></div>
+  <div class="mcar" aria-roledescription="carousel" aria-label="Models HDIP works with">
+    <button class="mnav prev" type="button" aria-label="Previous model">‹</button>
+    <div class="mtrack" tabindex="0"><article class="mc"><header><h3>Claude</h3><span>Anthropic</span></header><ul><li><span>Browser<small>claude.ai</small></span><i class="st ok">Tested</i></li><li><span>Agent tools<small>Claude Code</small></span><i class="st bi">Built in</i></li><li><span>API<small>Your own key</small></span><i class="st bi">Built in</i></li></ul><p class="m held">Measured: Sonnet 5.5, accuracy held</p></article><article class="mc"><header><h3>ChatGPT</h3><span>OpenAI</span></header><ul><li><span>Browser<small>chatgpt.com</small></span><i class="st ok">Tested</i></li><li><span>Agent tools<small>Codex and others</small></span><i class="st no">Not yet</i></li><li><span>API<small>Your own key</small></span><i class="st bi">Built in</i></li></ul><p class="m fell">Measured: GPT-6.2 Sol, instruction following fell (IFEval −11)</p></article><article class="mc"><header><h3>Gemini</h3><span>Google</span></header><ul><li><span>Browser<small>gemini.google.com</small></span><i class="st ok">Tested</i></li><li><span>Agent tools<small>Gemini CLI</small></span><i class="st no">Not yet</i></li><li><span>API<small>Your own key</small></span><i class="st bi">Built in</i></li></ul><p class="m held">Measured: Gemini 4 Neon, accuracy held</p></article><article class="mc"><header><h3>DeepSeek</h3><span>DeepSeek</span></header><ul><li><span>Browser<small>chat.deepseek.com</small></span><i class="st no">Not yet</i></li><li><span>API<small>Through OpenRouter</small></span><i class="st bi">Built in</i></li><li><span>On your computer<small>Ollama, LM Studio</small></span><i class="st bi">Built in</i></li></ul><p class="m held">Measured: V4.1 Flash, accuracy held</p></article><article class="mc"><header><h3>Qwen</h3><span>Alibaba</span></header><ul><li><span>On your computer<small>Ollama</small></span><i class="st ok">Tested</i></li><li><span>API<small>Through OpenRouter</small></span><i class="st bi">Built in</i></li></ul><p class="m fell">Measured: Qwen3 4B and 235B, science reasoning fell (GPQA −11.1, −7.1)</p></article><article class="mc"><header><h3>Gemma</h3><span>Google</span></header><ul><li><span>On your computer<small>Ollama</small></span><i class="st ok">Tested</i></li><li><span>On your computer<small>LM Studio</small></span><i class="st bi">Built in</i></li></ul><p class="m pend">Measured: results pending for Gemma 4 26B and Gemma 3 27B</p></article><article class="mc"><header><h3>Llama</h3><span>Meta</span></header><ul><li><span>API<small>Through OpenRouter</small></span><i class="st bi">Built in</i></li><li><span>On your computer<small>Ollama, LM Studio</small></span><i class="st bi">Built in</i></li></ul><p class="m pend">Measured: Llama 4 Maverick results pending</p></article><article class="mc"><header><h3>Mistral</h3><span>Mistral AI</span></header><ul><li><span>API<small>Through OpenRouter</small></span><i class="st bi">Built in</i></li><li><span>On your computer<small>Ollama, LM Studio</small></span><i class="st bi">Built in</i></li></ul><p class="m pend">Measured: Mistral Medium 3.5 results pending</p></article><article class="mc"><header><h3>Your own agents</h3><span>Any SDK or framework</span></header><ul><li><span>Agent tools<small>OpenAI, Anthropic or Ollama API</small></span><i class="st bi">Built in</i></li></ul><p class="m pend">Anything that lets you change the base address</p></article></div>
+    <button class="mnav next" type="button" aria-label="Next model">›</button>
+  </div>
+  <div class="mdots" aria-hidden="true"></div>
+  <p class="fine">The app is tested on Windows 11; macOS and Linux aren't tested yet. Cursor and other editors aren't supported yet. <a href="#research" data-go="r-compat">Full compatibility table and every model we test</a></p>
+</div></section>
 <section class="band inst" id="install"><div class="in">
   <div class="kicker">Install</div>
   <h2>Running in a minute.<br>Nothing about how you work changes.</h2>
@@ -473,9 +548,9 @@ footer .bot{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;f
   <div class="three" style="margin-top:40px">
     <div><span class="mono">Open to implement</span><b>Anyone can build on HDIP</b><p>The specification is free for anyone to implement, in any product, without asking.</p></div>
     <div><span class="mono">Earned compatibility</span><b>"HDIP compatible"</b><p>Only implementations that pass the HDIP conformance levels, L1 to L4, may describe themselves as HDIP compatible.</p></div>
-    <div><span class="mono">Our products</span><b>HDIP-branded products are ours</b><p>Products that carry the HDIP name, including the HDIP Bridge app and extension, are made by the HDIP Project.</p></div>
+    <div><span class="mono">Our products</span><b>HDIP-branded products are ours</b><p>Products that carry the HDIP name, including the HDIP Bridge app and extension, are made by HDIP.</p></div>
   </div>
-  <p class="fine">Questions about using the name: <a href="mailto:hello@hdip.ai">hello@hdip.ai</a></p>
+  <p class="fine">Read the full <a href="trademark.html">trademark policy</a>. Questions about using the name: <a href="mailto:hello@hdip.ai">hello@hdip.ai</a></p>
 </div></section>
 </main>
 
@@ -497,6 +572,7 @@ footer .bot{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;f
     <li><a href="#research" data-go="r-quality">Where quality held and where it fell</a></li>
     <li><a href="#research" data-go="r-dialects">Dialects: no single machine language</a></li>
     <li><a href="#research" data-go="r-tools">Agents and large tool catalogues</a></li>
+    <li><a href="#research" data-go="r-compat">What it works with, and every model we test</a></li>
     <li><a href="#research" data-go="r-limits">Limits and what comes next</a></li>
   </ol>
 
@@ -611,6 +687,23 @@ footer .bot{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;f
 <div class="col">
   <p>At 1,000 tools the best mode used 19 to 36 times fewer tokens per solved task than loading every definition. Which mode is best depends on the model: search combined with code was cheapest on Claude Sonnet 5.5 and GPT-6.2 Sol, but solved only 57 percent of tasks on Gemini 4 Neon, where search alone kept 100 percent. HDIP treats the tool mode like a dialect: chosen per model, by measurement.</p>
 
+</div>
+<div class="wide" style="max-width:980px" id="r-compat-w">
+  <h2 id="r-compat">What it works with, and every model we test</h2>
+  <p class="cl" style="margin-bottom:28px">Updated as each model finishes. "Built in" means the connection ships in the app but hasn't been checked against the real service yet.</p>
+  <div class="cwrap"><table class="ctab">
+    <thead><tr><th scope="col">Tool or service</th><th scope="col">Status</th><th scope="col">What to know</th></tr></thead>
+    <tbody><tr class="grp"><th colspan="3">Chat apps in your browser<small>Browser extension</small></th></tr><tr><th scope="row">ChatGPT<small>chatgpt.com</small></th><td><span class="st ok">Tested</span></td><td>Optimize, Auto and the savings meter. Chrome or Edge.</td></tr><tr><th scope="row">Claude<small>claude.ai</small></th><td><span class="st ok">Tested</span></td><td>Same features. Chrome or Edge.</td></tr><tr><th scope="row">Gemini<small>gemini.google.com</small></th><td><span class="st ok">Tested</span></td><td>Same features. Chrome or Edge.</td></tr><tr><th scope="row">Firefox and Safari<small></small></th><td><span class="st no">Not yet</span></td><td>Planned. The extension runs in Chrome and Edge only for now.</td></tr><tr><th scope="row">Desktop and phone apps<small>ChatGPT, Claude, Gemini</small></th><td><span class="st no">Not yet</span></td><td>The extension only works on the websites, not in installed apps.</td></tr><tr class="grp"><th colspan="3">Agents and coding tools<small>HDIP Bridge app</small></th></tr><tr><th scope="row">Claude Code<small>Anthropic</small></th><td><span class="st bi">Built in</span></td><td>Point it at the app with one setting. Live testing is under way.</td></tr><tr><th scope="row">Your own agents and scripts<small>Any SDK or framework</small></th><td><span class="st bi">Built in</span></td><td>Anything that calls the OpenAI Chat Completions, Anthropic Messages or Ollama API and lets you change the base address.</td></tr><tr><th scope="row">Cursor and other editors<small></small></th><td><span class="st no">Not yet</span></td><td>Not tested yet. Coding agents are the current focus on the roadmap.</td></tr><tr class="grp"><th colspan="3">Models on your computer<small>HDIP Bridge app</small></th></tr><tr><th scope="row">Ollama<small></small></th><td><span class="st ok">Tested</span></td><td>Measured with Qwen3 4B and Gemma 4 12B.</td></tr><tr><th scope="row">LM Studio<small></small></th><td><span class="st bi">Built in</span></td><td>Built-in connection through its local OpenAI-style server.</td></tr><tr class="grp"><th colspan="3">Cloud model APIs<small>HDIP Bridge app, your own API key</small></th></tr><tr><th scope="row">Anthropic<small>Claude</small></th><td><span class="st bi">Built in</span></td><td>Built-in connection. Bring your own key.</td></tr><tr><th scope="row">OpenAI<small>GPT</small></th><td><span class="st bi">Built in</span></td><td>Built-in connection. Bring your own key.</td></tr><tr><th scope="row">Google<small>Gemini</small></th><td><span class="st bi">Built in</span></td><td>Built-in connection. Bring your own key.</td></tr><tr><th scope="row">OpenRouter<small>DeepSeek, Qwen, Llama, Mistral and more</small></th><td><span class="st bi">Built in</span></td><td>Built-in connection. Bring your own key.</td></tr></tbody>
+  </table></div>
+  <div class="mres">
+    <div><h3>Models we have measured</h3><p>Every model saved tokens. Check the result for yours. Where it fell, use the Thorough detail level or leave HDIP off for that model.</p></div>
+    <ul><li class="held"><b>Claude Sonnet 5.5</b><span>Accuracy held</span></li><li class="held"><b>Gemini 4 Neon</b><span>Accuracy held</span></li><li class="held"><b>DeepSeek V4.1 Flash</b><span>Accuracy held</span></li><li class="fell"><b>GPT-6.2 Sol</b><span>Instruction following fell (IFEval −11 points)</span></li><li class="fell"><b>Qwen3 235B</b><span>Graduate-level science fell (GPQA −7.1 points)</span></li><li class="fell"><b>Qwen3 4B</b><span>Graduate-level science fell (GPQA −11.1 points)</span></li></ul>
+  </div>
+  
+  <p class="fine">Results pending: Llama 4 Maverick, Mistral Medium 3.5, Gemma 4 26B, Qwen3 30B and Gemma 3 27B. Other models can connect through the same APIs, but we haven't measured them, and small models can follow compact instructions less reliably. The app is tested on Windows 11; macOS and Linux aren't tested yet. </p>
+
+</div>
+<div class="col">
   <h2 id="r-limits">Limits and what comes next</h2>
   <ul class="pl">
     <li>Six of twelve planned models are complete. Every local model above 4B is still pending, so the local tier rests on one model.</li>
@@ -635,9 +728,10 @@ footer .bot{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;f
 
 <footer><div class="in">
   <div><div class="big">High Density<br>Instruction Protocol</div><p class="mut" style="font-size:15px">HDIP Bridge is its reference app.</p></div>
-  <div><h4>Product</h4><a class="f" href="#how">How it works</a><a class="f" href="#estimate">Savings</a><a class="f" href="#roadmap">Roadmap</a><a class="f" href="#install">Install</a><a class="f" href="#trademark">Using the HDIP name</a></div>
+  <div><h4>Product</h4><a class="f" href="#how">How it works</a><a class="f" href="#estimate">Savings</a><a class="f" href="#compat">Works with</a><a class="f" href="#roadmap">Roadmap</a><a class="f" href="#install">Install</a><a class="f" href="#trademark">Using the HDIP name</a></div>
   <div><h4>Research</h4><a class="f" href="#research">Overview</a><a class="f" href="#research" data-go="r-eval">Benchmarks</a><a class="f" href="#research" data-go="r-limits">Limits</a></div>
-  <div class="bot">Figures are from the December 2026 six-model benchmark unless marked otherwise. Product names and logos belong to their owners and show compatibility, not endorsement.</div>
+  <div><h4>Legal</h4><a class="f" href="terms.html">Terms</a><a class="f" href="privacy.html">Privacy</a><a class="f" href="trademark.html">Trademark policy</a><a class="f" href="security.html">Security</a><a class="f" href="mailto:hello@hdip.ai">hello@hdip.ai</a></div>
+  <div class="bot">Figures are from the December 2026 six-model benchmark unless marked otherwise. Product names and logos belong to their owners and show compatibility, not endorsement. © 2026 HDIP.</div>
 </div></footer>
 
 <script>
@@ -650,53 +744,98 @@ function fit(cv){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio|
 const vis=new Map();
 const io=new IntersectionObserver(es=>es.forEach(e=>vis.set(e.target,e.isIntersecting)));
 
-/* hero: loose words stream into the protocol stack */
-const hero={cv:$('#cv'),parts:[],nodes:[[],[],[],[]],t:0};
-const WORDS=["hope you're well",'just','please','could you maybe','thanks so much','basically','I was wondering','sorry if','kind of','great question','in summary','let me know','feel free','to be honest','actually','I think','really','alternatives','recap','sign-off','in conclusion','happy to help','of course!'];
-const PL=[[C.teal,C.teal],[C.teal,C.vio],[C.vio,C.pink],[C.pink,C.pink]];
-function heroGeo(){const {w,h}=hero,m=w<860;const cx=m?w*.5:Math.min(w*.72,w/2+620),cy=m?h*.24:h*.42,W=m?Math.min(w*.3,200):Math.min(w*.17,300);return{cx,cy,W,H:W*.5,gap:W*.36,m}}
-function spawn(init){let u=Math.random()*2-1,v=(Math.random()*2-1)*(1-Math.abs(u));
-  return{x:init?Math.random()*hero.w*.6:-120-Math.random()*200,y:Math.random()*hero.h,L:Math.floor(Math.random()*4),u,v,
-  w:WORDS[Math.floor(Math.random()*WORDS.length)],s:.12+Math.random()*.18,p:init?Math.random()*.6:0,a:Math.random()*7,big:Math.random()<.35}}
-function heroInit(){hero.parts=Array.from({length:hero.w<700?36:70},()=>spawn(true))}
+/* hero: English flows in from the left, through four layers, compact instructions flow out */
+const hero={cv:$('#cv'),parts:[],outs:[],glow:[0,0,0,0],t:0,n:0};
+const WORDS=["hope you're well",'just','please','could you maybe','thanks so much','basically','I was wondering','sorry if','kind of','great question','in summary','let me know','feel free','to be honest','actually','I think','really','alternatives','recap','sign-off','in conclusion','happy to help','of course!','would you mind','quick question'];
+const OUTS=['⟦EXPL⟨https⟩|LEN≤5•⟧','⟦CMP⟨pg,mongo⟩|FMT:table⟧','⟦SUM⟨thread⟩|LEN≤3•⟧','⟦FIX⟨test⟩|ONLY:diff⟧','⟦DRAFT⟨email⟩|TONE:warm⟧','⟦PLAN⟨launch⟩|LEN≤6•⟧','⟦ANLZ⟨logs⟩|+evidence⟧','⟦LIST⟨risks⟩|LEN≤4•⟧'];
+const PL=[C.teal,C.teal,C.vio,C.pink];
+function heroGeo(){const {w,h}=hero,m=w<860,ci=hero.cv.getBoundingClientRect(),ib=document.querySelector('.hero .in').getBoundingClientRect(),
+  sc=ci.width?w/ci.width:1,top=Math.max(0,(ib.bottom-ci.top)*sc)+(m?24:36),bh=Math.max(120,h-top-24),cy=top+bh*.5,
+  Hh=Math.min(bh*.36,m?80:170),pw=m?w*.3:Math.min(w*.17,300),L=m?w*.27:w*.5-pw/2,R=L+pw,
+  oe=m?w*.99:w*.8,sp=(R-L)/3,dw=Math.min(sp*.3,m?12:28);
+  hero.top=top;hero.bh=bh;
+  return{m,L,R,cy,Hh,oe,sp,dw,sk:Hh*.22,rx:w*.83}}
+function spawn(init){return{x:init?Math.random()*hero.w*.45:-60-Math.random()*240,y0:(hero.top||hero.h*.5)+(hero.bh||hero.h*.4)*(.05+Math.random()*.9),
+  w:WORDS[Math.floor(Math.random()*WORDS.length)],s:40+Math.random()*45,a:Math.random()*7,big:Math.random()<.35,lane:Math.random()*2-1,pass:-1}}
+function heroInit(){hero.parts=Array.from({length:hero.w<700?26:48},()=>spawn(true))}
+function planeX(g,i){return g.L+i*g.sp}
 function heroFrame(dt){
   const {x,w,h}=hero;hero.t+=dt;const t=hero.t,g=heroGeo();x.clearRect(0,0,w,h);
+  if(hero.vid)return;
+  /* floor lines */
   x.strokeStyle='rgba(120,160,220,.05)';x.lineWidth=1;
-  for(let i=-12;i<=12;i++){x.beginPath();x.moveTo(g.cx+i*g.W*.25,g.cy+g.gap*2.6);x.lineTo(g.cx+i*g.W*.9,h);x.stroke()}
-  const ys=[0,1,2,3].map(i=>g.cy+(i-1.5)*g.gap+(RM?0:Math.sin(t*.8+i*.9)*4));
-  x.strokeStyle='rgba(155,123,255,.18)';
-  for(const k of [-1,1]){x.beginPath();x.moveTo(g.cx+k*g.W*.6,ys[0]);x.lineTo(g.cx+k*g.W*.6,ys[3]);x.stroke()}
-  for(let i=3;i>=0;i--){
-    const y=ys[i],gl=.5+.5*Math.sin(t*1.2-i*.8),gr=x.createLinearGradient(g.cx-g.W,y,g.cx+g.W,y);gr.addColorStop(0,PL[i][0]);gr.addColorStop(1,PL[i][1]);
-    x.beginPath();x.moveTo(g.cx-g.W,y);x.lineTo(g.cx,y-g.H);x.lineTo(g.cx+g.W,y);x.lineTo(g.cx,y+g.H);x.closePath();
-    x.fillStyle='rgba(20,40,80,'+(.12+gl*.08)+')';x.fill();
-    x.strokeStyle=gr;x.globalAlpha=.55+gl*.45;x.lineWidth=1.4;x.stroke();x.globalAlpha=.15+gl*.18;x.lineWidth=7;x.stroke();x.globalAlpha=1;
-  }
+  for(let i=-10;i<=10;i++){x.beginPath();x.moveTo((g.L+g.R)/2+i*g.sp*.3,g.cy+g.Hh+g.sk+10);x.lineTo((g.L+g.R)/2+i*g.sp*1.4,h);x.stroke()}
+  /* channel guide */
+  x.strokeStyle='rgba(155,123,255,.14)';x.setLineDash([3,6]);
+  for(const k of [-1,1]){x.beginPath();x.moveTo(g.L-g.dw,g.cy+k*g.Hh*.55);x.lineTo(g.oe,g.cy+k*g.Hh*.25);x.stroke()}
+  x.setLineDash([]);
+  /* captions */
+  x.font='11.5px "Geist Mono", monospace';x.textBaseline='middle';x.fillStyle='#62748a';
+  const capY=g.cy-g.Hh-g.sk-22;
+  if(!g.m){x.textAlign='right';x.fillText('English in',g.L-g.dw-14,capY);
+  x.textAlign='center';x.fillStyle='#8b9db3';x.fillText('HDIP',(g.L+g.R)/2,capY);
+  x.textAlign='left';x.fillStyle='#62748a';x.fillText('Instruction out',g.R+g.dw+14,capY)}
+  /* planes (vertical, side by side) */
   for(let i=0;i<4;i++){
-    const ns=hero.nodes[i];x.strokeStyle=i<2?'rgba(56,228,212,.22)':'rgba(255,46,126,.22)';x.lineWidth=.8;
-    for(let a=0;a<ns.length;a++)for(let b=a+1;b<Math.min(ns.length,a+4);b++){const A=ns[a],B=ns[b];x.beginPath();x.moveTo(g.cx+A.u*g.W*.9,ys[i]+A.v*g.H*.9);x.lineTo(g.cx+B.u*g.W*.9,ys[i]+B.v*g.H*.9);x.stroke()}
-    for(const n of ns){n.life-=dt*.08;const px=g.cx+n.u*g.W*.9,py=ys[i]+n.v*g.H*.9,al=Math.max(0,n.life);
-      x.fillStyle=PL[i][1];x.globalAlpha=al;x.beginPath();x.arc(px,py,1.8,0,7);x.fill();x.globalAlpha=al*.25;x.beginPath();x.arc(px,py,6,0,7);x.fill();x.globalAlpha=1}
-    hero.nodes[i]=ns.filter(n=>n.life>0).slice(-22);
+    hero.glow[i]=Math.max(0,hero.glow[i]-dt*1.6);const gl=RM?.3:hero.glow[i],px=planeX(g,i),col=PL[i];
+    x.beginPath();x.moveTo(px-g.dw,g.cy-g.Hh+g.sk);x.lineTo(px+g.dw,g.cy-g.Hh-g.sk);x.lineTo(px+g.dw,g.cy+g.Hh-g.sk);x.lineTo(px-g.dw,g.cy+g.Hh+g.sk);x.closePath();
+    const gr=x.createLinearGradient(px,g.cy-g.Hh,px,g.cy+g.Hh);gr.addColorStop(0,col+'10');gr.addColorStop(.5,col+(gl>.05?Math.round(20+gl*40).toString(16):'18'));gr.addColorStop(1,col+'10');
+    x.fillStyle=gr;x.fill();x.strokeStyle=col;x.globalAlpha=.5+gl*.5;x.lineWidth=1.3;x.stroke();x.globalAlpha=.12+gl*.3;x.lineWidth=7;x.stroke();x.globalAlpha=1;
+    const n=[14,10,6,4][i];
+    for(let j=0;j<n;j++){const v=((j+.5)/n)*2-1,u=((j*7)%5)/4*2-1,yy=g.cy+v*g.Hh*.8-u*g.sk*.6,xx=px+u*g.dw*.6;
+      x.fillStyle=col;x.globalAlpha=.35+gl*.6;x.beginPath();x.arc(xx,yy,1.5+gl,0,7);x.fill()}
+    x.globalAlpha=1;
   }
-  x.textBaseline='middle';x.textAlign='left';
+  /* English words in, packets through */
+  x.textBaseline='middle';
   for(const p of hero.parts){
-    const tx=g.cx+p.u*g.W*.9,ty=ys[p.L]+p.v*g.H*.9;
-    if(p.p<1){p.x+=(RM?0:1)*(60+p.s*80)*dt;p.y+=Math.sin(t*.7+p.a)*6*dt;if(p.x>w*(g.m?.25:.42))p.p+=dt*p.s*2.2}
-    const k=Math.min(1,p.p),e=k*k*(3-2*k),px=p.x+(tx-p.x)*e,py=p.y+(ty-p.y)*e,fade=Math.max(0,Math.min(1,(p.x+120)/200));
-    if(k<.55){x.globalAlpha=(1-k/.55)*.55*fade;x.fillStyle='#9fb3c9';x.font=(p.big?15:12.5)+'px Geist, sans-serif';x.fillText(p.w,px+6,py)}
-    x.globalAlpha=(.35+k*.65)*fade;x.fillStyle=k>.5?PL[p.L][1]:'#cfe0f0';x.beginPath();x.arc(px,py,1.2+k*1.4,0,7);x.fill();x.globalAlpha=1;
-    if(p.p>=1){hero.nodes[p.L].push({u:p.u,v:p.v,life:1});Object.assign(p,spawn(false))}
+    if(!RM)p.x+=(p.x<g.L-g.dw?p.s:p.s*2.4)*dt;
+    const k=Math.max(0,Math.min(1,p.x/(g.L-g.dw))),e=k*k*(3-2*k),ty=g.cy+p.lane*g.Hh*.55;
+    let y=p.y0+(ty-p.y0)*e+(RM?0:Math.sin(t*.7+p.a)*4*(1-e));
+    if(p.x>g.L-g.dw){const f=Math.min(1,(p.x-g.L)/(g.R-g.L));y=ty+(g.cy+p.lane*g.Hh*.18-ty)*Math.max(0,f)}
+    const fade=Math.max(0,Math.min(1,(p.x+60)/160));
+    if(k<.92){x.globalAlpha=(1-k)*.6*fade+.08;x.fillStyle='#9fb3c9';x.font=(p.big?15:12.5)+'px Geist, sans-serif';x.textAlign='left';x.fillText(p.w,p.x+6,y)}
+    x.globalAlpha=(.3+k*.7)*fade;x.fillStyle=p.x>g.L-g.dw?'#fff':'#cfe0f0';x.beginPath();x.arc(p.x,y,1.2+k*1.3,0,7);x.fill();x.globalAlpha=1;
+    for(let i=0;i<4;i++)if(p.pass<i&&p.x>=planeX(g,i)){p.pass=i;hero.glow[i]=Math.min(1,hero.glow[i]+.45)}
+    if(p.x>g.R+g.dw){hero.n++;if(hero.n%3===0){const x0=g.R+g.dw+4,free=[0,1,2,3,4].filter(l=>!hero.outs.some(q=>q.l===l&&q.x<x0+q.tw+30));if(free.length){const l=free[Math.floor(Math.random()*free.length)],str=OUTS[Math.floor(Math.random()*OUTS.length)];x.font=(g.m?10.5:12.5)+'px "Geist Mono", monospace';hero.outs.push({x:x0,l,y:g.cy+(l-2)*g.Hh*.3,s:str,tw:x.measureText(str).width,v:42})}}Object.assign(p,spawn(false))}
   }
-  if(!g.m)for(const [l,v,ox,oy,i] of [['Output tokens','−32 to −77%',-1.6,-1.25,0],['Cost per task','−21 to −52%',1.4,-.45,1],['Accuracy held','3 of 6 models',-1.55,1.3,3]]){
-    const ax=g.cx+ox*g.W,ay=g.cy+oy*g.gap*1.4,bx=g.cx+(ox>0?.55:-.55)*g.W,by=ys[i];
-    x.strokeStyle='rgba(200,220,240,.25)';x.lineWidth=1;x.beginPath();x.moveTo(ax+(ox>0?-6:6),ay);x.lineTo(bx,by);x.stroke();
-    x.fillStyle='rgba(200,220,240,.7)';x.beginPath();x.arc(bx,by,2.5,0,7);x.fill();
-    x.textAlign=ox>0?'left':'right';x.fillStyle='#8b9db3';x.font='12.5px "Geist Mono", monospace';x.fillText(l,ax,ay-12);
-    x.fillStyle='#fff';x.font='24px "Instrument Serif", serif';x.fillText(v,ax,ay+12);x.textAlign='left';
+  /* compact instructions out */
+  if(RM&&!hero.outs.length)for(let i=0;i<3;i++)hero.outs.push({x:g.R+g.dw+20+i*30,y:g.cy+(i-1)*g.Hh*.2,s:OUTS[i],v:0});
+  x.font=(g.m?10.5:12.5)+'px "Geist Mono", monospace';x.textAlign='left';
+  for(const o of hero.outs){
+    if(!RM)o.x+=o.v*dt;
+    const span=g.oe-(g.R+g.dw),f=(o.x-(g.R+g.dw))/span,tw=x.measureText(o.s).width;
+    const al=Math.max(0,Math.min(1,(o.x-(g.R+g.dw))/40))*Math.max(0,Math.min(1,(g.oe-(o.x+tw))/60));
+    x.globalAlpha=al;x.fillStyle='#38e4d4';x.fillText(o.s,o.x,o.y);x.globalAlpha=1;
+  }
+  hero.outs=hero.outs.filter(o=>o.x<g.oe);
+  /* readouts */
+  if(!g.m){x.textAlign='left';
+    [['Output tokens','−32 to −77%'],['Cost per task','−21 to −52%'],['Accuracy held','3 of 6 models']].forEach(([l,v],i)=>{
+      const ay=g.cy+(i-1)*g.Hh*.9;x.fillStyle='#8b9db3';x.font='12.5px "Geist Mono", monospace';x.fillText(l,g.rx,ay-12);
+      x.fillStyle='#fff';x.font='24px "Instrument Serif", serif';x.fillText(v,g.rx,ay+12)});
   }
 }
 
+/* hero video: generated loop plays behind the copy once it can; the canvas animation is the fallback */
+(()=>{const v=$('#hv');if(!v)return;hero.vEl=v;
+ if(RM){v.removeAttribute('autoplay');return}
+ const H=document.querySelector('.hero');hero.vid=true;H.classList.add('bg','vid');
+ v.addEventListener('error',()=>{hero.vid=false;H.classList.remove('bg','vid');heroGeo()},true);
+ const p=v.play();if(p&&p.catch)p.catch(()=>{});})();
+
+
+/* works-with carousel: auto-advances, pauses on hover/focus/touch */
+(()=>{const tr=$('.mtrack');if(!tr)return;const cs=[...tr.children],dots=$('.mdots');let i=0,hold=false;
+ cs.forEach(()=>dots.appendChild(document.createElement('b')));
+ const mark=k=>{cs.forEach((c,j)=>c.classList.toggle('on',j===k));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===k))};
+ const go=k=>{i=(k+cs.length)%cs.length;tr.scrollTo({left:cs[i].offsetLeft-tr.offsetLeft-2,behavior:RM?'auto':'smooth'});mark(i)};
+ $('.mnav.prev').onclick=()=>go(i-1);$('.mnav.next').onclick=()=>go(i+1);
+ let st;tr.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{let b=0,d=1e9;cs.forEach((c,j)=>{const x=Math.abs(c.offsetLeft-tr.offsetLeft-tr.scrollLeft);if(x<d){d=x;b=j}});i=b;mark(i)},120)},{passive:true});
+ ['mouseenter','focusin','touchstart'].forEach(e=>tr.parentNode.addEventListener(e,()=>hold=true,{passive:true}));
+ ['mouseleave','focusout'].forEach(e=>tr.parentNode.addEventListener(e,()=>hold=false));
+ mark(0);let vis=false;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(tr);
+ if(!RM)setInterval(()=>{if(vis&&!hold&&!document.hidden){const atEnd=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4;go(atEnd?0:i+1)}},3200);})();
 /* how it works: stack */
 const STEPS=[['You speak','Any language, any tone, as long as you like. Agents send what they always send.',C.teal],
  ['It translates','Your intent is kept. The padding is dropped. You can read the result before it leaves.',C.teal],
@@ -746,7 +885,7 @@ function stackFrame(dt){
  ob.observe(document.querySelector('.proof'));})();
 
 const loops=[[hero,heroFrame],[stack,stackFrame]];
-function resize(){for(const [o,f] of loops){if(o.cv.closest('[hidden]'))continue;Object.assign(o,fit(o.cv));if(o===hero&&!hero.parts.length){heroInit();if(RM)hero.parts.forEach(p=>p.p=Math.random())}if(RM)f(.016)}}
+function resize(){for(const [o,f] of loops){if(o.cv.closest('[hidden]'))continue;Object.assign(o,fit(o.cv));if(o===hero&&!hero.parts.length)heroInit();if(RM)f(.016)}}
 const cro=new ResizeObserver(resize);for(const [o] of loops){cro.observe(o.cv);io.observe(o.cv)}
 let last=performance.now();
 function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;for(const [o,f] of loops)if(o.x&&vis.get(o.cv))f(dt);requestAnimationFrame(tick)}
