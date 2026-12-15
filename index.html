@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HDIP marketing site</title>
+<meta name="claude:search" content="Marketing website for the High Density Instruction Protocol (HDIP) and its HDIP Bridge app, aimed first at agents, then local and cloud models. A cinematic dark site where loose words stream into a glowing stack of protocol layers, with a scrolling strip of compatible tool and model logos, a savings estimator, an animated radial map of where it works, a roadmap timeline, install cards, a short policy on using the HDIP name and a research article with a cross-model benchmark table, animated charts and short animated illustrations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#04070f;--bg2:#070c18;--ink:#e9f1f8;--mut:#8b9db3;--dim:#62748a;--line:rgba(160,190,230,.14);--glass:rgba(255,255,255,.035);
+--teal:#38e4d4;--pink:#ff2e7e;--vio:#9b7bff;--serif:"Instrument Serif",Georgia,serif;--sans:Geist,Inter,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:400;margin:0 0 .35em;line-height:1.02}
+h1,h2{font-family:var(--serif);letter-spacing:-.01em}
+h1{font-size:clamp(44px,7.2vw,104px)}
+h2{font-size:clamp(36px,5vw,68px)}
+h3{font-family:var(--sans);font-size:19px;font-weight:600;line-height:1.25}
+h1 em,h2 em{font-style:italic;color:#fff}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.02em}
+.mut{color:var(--mut)}
+.band{padding-block:clamp(72px,10vw,150px);padding-left:max(5vw,18px);padding-right:max(5vw,18px);position:relative}
+.in{max-width:1240px;margin:0 auto;position:relative}
+.kicker{font-family:var(--mono);font-size:13px;color:var(--teal);margin-bottom:18px;display:flex;gap:10px;align-items:center}
+.kicker::before{content:"";width:28px;height:1px;background:currentColor}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+
+nav{position:fixed;inset:0 0 auto;z-index:20;padding:14px max(5vw,18px);display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:linear-gradient(#04070fdd,#04070f00)}
+.logo{display:flex;align-items:center;gap:10px;font:600 17px var(--sans);text-decoration:none;margin-right:auto;min-height:44px}
+.logo svg{width:30px;height:30px}
+nav .lk{font-size:15px;color:var(--mut);text-decoration:none;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:99px}
+nav .lk:hover,nav .lk[aria-current=page]{color:#fff}
+nav .lk[aria-current=page]{background:rgba(255,255,255,.07)}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:99px;border:0;font:600 15px var(--sans);text-decoration:none;cursor:pointer;color:#fff;background:var(--pink);box-shadow:0 10px 40px -10px var(--pink)}
+.pill.ghost{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+@media(max-width:720px){nav .lk.opt{display:none}}
+
+.hero{min-height:max(100svh,700px);display:grid;align-items:end;padding:120px max(5vw,18px) clamp(40px,6vw,80px);position:relative;overflow:hidden;
+ background:radial-gradient(60% 55% at 72% 42%,#0f2240 0%,#060b18 55%,var(--bg) 100%)}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{width:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:end;pointer-events:none}
+.hero .in>*{pointer-events:auto}
+.hero h1{max-width:12ch;text-shadow:0 2px 30px #04070f}
+.hero .sub{display:grid;gap:22px;justify-items:start;padding-bottom:12px}
+.hero .sub p{color:#b8c7d8;font-size:17px;margin:0;max-width:44ch;text-shadow:0 1px 20px #04070f}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.scrollcue{position:absolute;left:50%;bottom:18px;translate:-50% 0;width:1px;height:48px;background:linear-gradient(transparent,var(--teal));opacity:.6}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:clamp(44px,12vw,72px)}}
+
+.rail{border-block:1px solid var(--line);padding:26px 0;overflow:hidden;position:relative;display:block;
+ -webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.rl{padding:0 max(5vw,18px);text-align:center;width:100%;margin:4px 0}.rl .mono{color:var(--dim);font-size:12px}
+.mq{display:flex;width:max-content;padding:10px 0}
+.mq ul{display:flex;gap:clamp(36px,5vw,72px);margin:0;padding:0 clamp(18px,2.5vw,36px);list-style:none;animation:mq 38s linear infinite}
+.mq.b ul{animation-duration:46s;animation-direction:reverse}
+.rail:hover .mq ul{animation-play-state:paused}
+.mq li{display:flex;align-items:center;gap:12px;color:#7f93ab;font:500 clamp(18px,1.8vw,24px) var(--sans);white-space:nowrap;transition:color .3s}
+.mq li svg{width:clamp(24px,2.2vw,30px);height:clamp(24px,2.2vw,30px);fill:currentColor;flex:none;transition:filter .3s}
+.mq li:hover{color:var(--b)}.mq li:hover svg{filter:drop-shadow(0 0 10px var(--b))}
+.mq li em{font:normal 11.5px var(--mono);color:var(--pink);border:1px solid rgba(255,46,126,.45);border-radius:99px;padding:1px 8px}
+@keyframes mq{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.rail{-webkit-mask:none;mask:none}.mq{width:auto;justify-content:center}.mq ul{flex-wrap:wrap;justify-content:center;gap:16px 36px}.mq ul[aria-hidden]{display:none}}
+
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:56px}
+.proof div{padding:26px 20px 0 0;border-right:1px solid var(--line)}
+.proof div+div{padding-left:20px}
+.proof div:last-child{border-right:0}
+.proof b{display:block;font:400 clamp(52px,7vw,96px)/.95 var(--serif);color:#fff}
+.proof b small{font-size:.45em;color:var(--teal);margin-left:4px;font-family:var(--mono)}
+.proof div{position:relative}
+.proof div::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:linear-gradient(90deg,var(--teal),var(--vio));transition:width 1.2s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.proof div+div::before{left:20px}
+.proof.go div::before{width:calc(100% - 20px)}
+.proof b{font-variant-numeric:tabular-nums}
+.proof span{opacity:.0;transform:translateY(8px);transition:opacity .8s var(--d,0s),transform .8s var(--d,0s)}
+.proof.go span{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.proof span{opacity:1;transform:none}}
+.proof span{display:block;font-size:14px;color:var(--mut);margin-top:12px;max-width:24ch}
+.fine{font:13px var(--mono);color:var(--dim);margin-top:28px}
+.fine a{color:var(--teal)}
+@media(max-width:760px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.proof div:nth-child(2){border-right:0}.proof div:nth-child(3){padding-left:0}}
+
+.layers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+#stack{width:100%;aspect-ratio:1/1;max-height:620px;display:block}
+.steps{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.steps li{border-bottom:1px solid var(--line)}
+.steps button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;padding:20px 0;cursor:pointer;min-height:44px}
+.steps button i{font:normal 13px var(--mono);color:var(--dim);padding-top:4px}
+.steps button b{font:600 19px var(--sans);color:var(--mut);transition:color .3s}
+.steps button span{grid-column:2;color:var(--dim);font-size:15px;max-height:0;overflow:hidden;transition:max-height .4s,color .3s}
+.steps li.on b{color:#fff}.steps li.on i{color:var(--c)}
+.steps li.on span{max-height:120px;color:var(--mut)}
+.steps button:focus-visible{outline:2px solid var(--teal)}
+@media(max-width:860px){.layers{grid-template-columns:minmax(0,1fr)}#stack{max-height:420px}}
+
+.race{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
+.term{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.4vw,30px);box-shadow:0 40px 120px -40px #000}
+.term .q{font-size:15px;color:#b8c7d8;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.35);margin-bottom:22px}
+.lane{margin:18px 0}
+.lane .top{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:8px;color:var(--mut)}
+.lane .top .mono{color:#fff}
+.track{height:4px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:#5d7290;border-radius:99px}
+.lane.h .fill{background:linear-gradient(90deg,var(--teal),var(--pink));box-shadow:0 0 18px var(--teal)}
+.lane .txt{font-size:14px;color:var(--mut);min-height:4.8em;margin-top:10px}
+.lane.h .txt{color:#d6e3f0}
+.term .foot{font:12.5px/1.5 var(--mono);color:var(--dim);margin-top:8px}
+@media(max-width:860px){.race{grid-template-columns:minmax(0,1fr)}}
+
+.estw{background:radial-gradient(70% 60% at 85% 20%,#1a1240 0%,transparent 60%),radial-gradient(60% 60% at 0% 100%,#06302f 0%,transparent 60%),var(--bg2)}
+.est{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);margin-top:44px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.6vw,32px)}
+fieldset{border:0;padding:0;margin:0 0 26px}
+legend,label.l{font-size:14px;color:var(--mut);margin-bottom:10px;display:block;padding:0;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.chip span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);font-size:14.5px;color:var(--mut);transition:all .2s}
+.chip span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--dim)}
+.chip input:checked+span{color:#fff;border-color:rgba(56,228,212,.55);background:rgba(56,228,212,.08)}
+.chip input:checked+span::before{background:var(--teal);box-shadow:0 0 10px var(--teal)}
+.chip input:focus-visible+span{outline:2px solid var(--teal);outline-offset:2px}
+.rv{float:right;font:500 15px var(--mono);color:#fff}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:9px;background:linear-gradient(90deg,var(--teal) var(--p,50%),rgba(255,255,255,.12) var(--p,50%))}
+input[type=range]::-moz-range-track{height:3px;border-radius:9px;background:rgba(255,255,255,.12)}
+input[type=range]::-moz-range-progress{height:3px;background:var(--teal)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;margin-top:-9.5px;box-shadow:0 0 0 6px rgba(56,228,212,.18)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(56,228,212,.18)}
+select,input[type=number]{font:16px var(--sans);min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--ink);width:100%}
+select option{background:#0b1222}
+.outs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:8px}
+.outs div{padding-right:14px}
+.outs b{display:block;font:400 clamp(30px,3.6vw,50px)/1 var(--serif);color:#fff}
+.outs span{display:block;font-size:13.5px;color:var(--mut);margin-top:8px}
+.where{list-style:none;margin:0;padding:0}
+.where li{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+.where li small{grid-column:1/-1;color:var(--mut);font-size:14px}
+.st{font:12px var(--mono);padding:3px 10px;border-radius:99px;align-self:start;border:1px solid}
+.st.pv{color:var(--teal);border-color:rgba(56,228,212,.4)}.st.pl{color:var(--mut);border-color:var(--line)}.st.rs{color:var(--pink);border-color:rgba(255,46,126,.45)}
+.note{font:12.5px/1.6 var(--mono);color:var(--dim);margin:18px 0 0}
+@media(max-width:900px){.est{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.outs{grid-template-columns:minmax(0,1fr);gap:18px}}
+
+.mapw{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(20px,4vw,60px);align-items:center}
+#map{width:100%;display:block;overflow:visible}
+#map .dr{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1) var(--d),opacity .3s}
+#map .lf{opacity:0;transition:opacity .6s var(--d)}
+#map.go .dr{stroke-dashoffset:0}#map.go .lf{opacity:1}
+#map .dr[stroke-dasharray="0"]{stroke-dasharray:.012 .02}
+#map.go .dr[stroke-dasharray="0"]{animation:flow 6s linear infinite}
+#map:not(.go) .dr[stroke-dasharray="0"]{opacity:0!important}
+@keyframes flow{to{stroke-dashoffset:-1}}
+#map .spin{animation:spin 60s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+#map .beat{animation:beat 3s ease-out infinite}@keyframes beat{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.6);opacity:0}}
+#map .halo{animation:beat 5s ease-out infinite;opacity:0}
+#map[data-f] [data-t]{opacity:.12!important;transition:opacity .3s}
+#map[data-f="0"] [data-t="0"],#map[data-f="1"] [data-t="1"],#map[data-f="2"] [data-t="2"]{opacity:1!important}
+#map .hub:focus{outline:none}#map .hub:focus-visible circle:nth-child(2){stroke-width:3}
+@media(prefers-reduced-motion:reduce){#map .dr{stroke-dashoffset:0}#map .lf{opacity:1}}
+.key{display:grid;gap:12px;margin-top:26px;font-size:15px}
+.key div{display:flex;gap:12px;align-items:center}
+.key i{width:12px;height:12px;border-radius:50%;flex:none}
+@media(max-width:900px){.mapw{grid-template-columns:minmax(0,1fr)}}
+
+.road{position:relative;max-width:980px;margin:56px auto 0}
+.road::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(var(--teal) 0 40%,var(--line) 40%)}
+.ms{display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(0,1fr);align-items:start;margin-bottom:46px}
+.ms .dot{grid-column:2;grid-row:1;justify-self:center;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--dim);margin-top:6px;position:relative;z-index:1}
+.ms.done .dot{background:var(--teal);border-color:var(--teal);box-shadow:0 0 0 6px rgba(56,228,212,.15),0 0 24px var(--teal)}
+.ms.now .dot{border-color:var(--pink);background:var(--pink);box-shadow:0 0 0 6px rgba(255,46,126,.18),0 0 24px var(--pink)}
+.ms .h{text-align:right;grid-column:1;grid-row:1}
+.ms .d{grid-column:3;grid-row:1;color:var(--mut);font-size:15px}
+.ms:nth-child(even) .h{grid-column:3;text-align:left}
+.ms:nth-child(even) .d{grid-column:1;text-align:right}
+.ms .h .mono{color:var(--dim);display:block;margin-bottom:4px}
+.ms.done .h .mono{color:var(--teal)}.ms.now .h .mono{color:var(--pink)}
+.ms .h b{font:400 clamp(24px,2.6vw,32px)/1.1 var(--serif)}
+.ms .d p{margin:0;max-width:40ch;display:inline-block}
+@media(max-width:700px){.road::before{left:7px}.ms,.ms:nth-child(even){grid-template-columns:30px minmax(0,1fr)}.ms .dot{grid-column:1;justify-self:start;grid-row:1/3}.ms .h,.ms:nth-child(even) .h{grid-column:2;grid-row:1;text-align:left}.ms .d,.ms:nth-child(even) .d{grid-column:2;grid-row:2;text-align:left;margin-top:6px}}
+
+.inst{background:radial-gradient(80% 70% at 50% 120%,#0d2a4a 0%,transparent 60%),var(--bg)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:44px}
+.card{border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:14px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.01));position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(var(--c),transparent 70%);opacity:.22;pointer-events:none}
+.card h3{font:400 34px/1.05 var(--serif)}
+.card p{color:var(--mut);margin:0}
+.flag{font:12px var(--mono);color:var(--pink);display:flex;gap:8px;align-items:center}
+.flag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--pink)}
+.card .pill{align-self:flex-start;margin-top:auto}
+.msg{font:13px var(--mono);color:#ffb1cc;min-height:1.2em}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--line)}
+.three div{padding:24px 24px 0 0}
+.three b{font:400 26px var(--serif);display:block;margin-bottom:6px}
+.three .mono{color:var(--teal);display:block;margin-bottom:10px}
+.three p{color:var(--mut);font-size:15px}
+@media(max-width:760px){.cards,.three{grid-template-columns:minmax(0,1fr)}}
+
+.art{padding:130px max(5vw,18px) 40px}
+.col{max-width:720px;margin:0 auto}
+.wide{max-width:1040px;margin:44px auto}
+.art .date{font:13px var(--mono);color:var(--dim);margin-bottom:22px}
+.art h1{font-size:clamp(42px,6vw,76px);line-height:1.02;margin-bottom:28px}
+.art .lede{font-size:clamp(19px,1.8vw,22px);line-height:1.5;color:#d4e0ec}
+.art p{font-size:17.5px;line-height:1.7;color:#c3d0de;max-width:none}
+.art p b,.art li b{color:#fff;font-weight:600}
+.art h2{font-size:clamp(34px,4vw,50px);margin:96px 0 22px;scroll-margin-top:90px}
+.art h3{font:600 18px var(--sans);color:#fff;margin:36px 0 10px}
+.art sup a{color:var(--teal);text-decoration:none;font:12px var(--mono);padding:0 2px}
+.byline{display:flex;gap:10px 24px;flex-wrap:wrap;font-size:14px;color:var(--mut);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:30px 0}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);margin:40px 0}
+.kpis div{padding:22px 18px 0 0}
+.kpis b{display:block;font:400 clamp(40px,4.6vw,58px)/1 var(--serif);color:#fff}
+.kpis span{font-size:14px;color:var(--mut);display:block;margin-top:8px}
+.toc2{counter-reset:t;list-style:none;padding:0;margin:30px 0;border-top:1px solid var(--line)}
+.toc2 li{border-bottom:1px solid var(--line)}
+.toc2 a{display:flex;gap:16px;padding:13px 0;text-decoration:none;color:#c3d0de;min-height:44px;align-items:center}
+.toc2 a::before{counter-increment:t;content:counter(t);font:13px var(--mono);color:var(--teal);width:20px}
+.toc2 a:hover{color:#fff}
+/* video panels */
+.vid{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(80% 90% at 50% 0%,#0f2240,#050911 70%);aspect-ratio:16/9;min-height:300px}
+.vid .stage{position:absolute;inset:0;padding:clamp(16px,4vw,48px);display:grid;align-content:center;gap:18px}
+.vid .bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.vid .play{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.12)}
+.vid .play:focus-visible{outline:2px solid var(--teal)}
+.vid .play svg{width:16px;height:16px;fill:currentColor}
+.vid .prog{flex:1;height:3px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden}
+.vid .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--pink))}
+.vid .tc{font:12px var(--mono);color:#b8c7d8}
+.vid .big{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:22px;background:rgba(255,255,255,.1);backdrop-filter:blur(6px);display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);cursor:pointer;color:#fff}
+.vid .big svg{width:28px;height:28px;fill:currentColor}
+.vid.playing .big{opacity:0;pointer-events:none;transition:opacity .3s}
+.cap{font-size:14px;color:var(--mut);margin:12px 0 0;line-height:1.5}
+.cap i{font-style:normal;color:var(--dim)}
+.v1 .say{font:clamp(16px,2vw,22px)/1.5 var(--sans);color:#d4e0ec;max-width:46ch;justify-self:center;text-align:center;min-height:4.5em}
+.v1 .say s{text-decoration:none;transition:opacity .6s,color .6s}
+.v1 .say s.cut{color:var(--pink);opacity:.25;text-decoration:line-through}
+.v1 .line{font:clamp(13px,1.6vw,18px)/1.4 var(--mono);color:#fff;justify-self:center;text-align:center;padding:12px 18px;border-radius:12px;border:1px solid rgba(56,228,212,.4);background:rgba(56,228,212,.06);opacity:0;transform:translateY(8px);transition:all .6s;max-width:100%;overflow-wrap:anywhere}
+.v1 .line.on{opacity:1;transform:none;box-shadow:0 0 40px -10px var(--teal)}
+.v1 .meta{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;font:13px var(--mono);color:var(--mut)}
+.v1 .meta b{color:#fff;font-weight:500}
+.v1 .dial{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;opacity:0;transition:opacity .6s}
+.v1 .dial.on{opacity:1}
+.v1 .dial span{font:12px var(--mono);padding:6px 10px;border-radius:99px;border:1px solid var(--line);color:#b8c7d8}
+.v2 .lanes{display:grid;gap:22px}
+.v2 .ln{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 6em;gap:12px;align-items:center;font-size:14px;color:var(--mut)}
+.v2 .tr{height:30px;border-radius:8px;background:rgba(255,255,255,.05);position:relative;overflow:hidden}
+.v2 .tr i{position:absolute;inset:0 auto 0 0;width:0;border-radius:8px;background:#5d7290;transition:width .35s}
+.v2 .ln.h .tr i{background:linear-gradient(90deg,var(--teal),var(--pink))}
+.v2 .tr em{position:absolute;inset:0 0 0 auto;width:2px;background:#ff2e7e;font-style:normal}
+.v2 .tr em::after{content:"context full";position:absolute;right:6px;top:-20px;font:11px var(--mono);color:var(--pink);white-space:nowrap}
+.v2 .v{font:13px var(--mono);color:#fff;text-align:right}
+.v2 .turn{font:13px var(--mono);color:var(--teal);text-align:center}
+/* table */
+.btw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.bt{border-collapse:collapse;width:100%;min-width:860px;font-size:14px;margin:0}
+.bt th,.bt td{padding:14px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:top;text-align:left}
+.bt tr>*:last-child{border-right:0}
+.bt thead th{font:600 14px var(--sans);color:#fff;background:rgba(255,255,255,.03);position:sticky;top:0}
+.bt thead th small{display:block;font:400 12px var(--mono);color:var(--dim);margin-top:2px}
+.bt tbody th{font-weight:600;color:#fff;width:190px;background:rgba(255,255,255,.015)}
+.bt tbody th small{display:block;font-weight:400;color:var(--mut);font-size:13px;margin-top:3px}
+.bt tr.grp th{font:12.5px var(--mono);color:var(--teal);background:transparent;padding-top:22px;border-right:0}
+.bt td b{font:500 15px var(--sans);color:#fff;display:block}
+.bt td small{display:block;color:var(--dim);font-size:12.5px;margin-top:3px}
+.bt td.up{background:rgba(56,228,212,.1)}.bt td.up b{color:var(--teal)}
+.bt td.dn{background:rgba(255,46,126,.1)}.bt td.dn b{color:#ff6aa1}
+.bt td.na b{color:var(--dim);font-weight:400}
+.tnote{font-size:13px;color:var(--dim);font-style:italic;margin-top:12px;line-height:1.6}
+.tnote i{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin:0 4px 0 10px}
+/* chart card */
+.ccard{border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,28px);background:rgba(255,255,255,.02)}
+.ctabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.ctabs button{all:unset;cursor:pointer;font-size:14px;color:var(--mut);padding:0 14px;min-height:40px;display:inline-flex;align-items:center;border-radius:10px;border:1px solid var(--line)}
+.ctabs button[aria-selected=true]{color:#fff;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25)}
+.ctabs button:focus-visible{outline:2px solid var(--teal)}
+.ctabs .cnt{margin-left:auto;font:12.5px var(--mono);color:var(--dim)}
+.chead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.chead h3{margin:0;font:600 20px var(--sans)}
+.chead span{font-size:13.5px;color:var(--mut)}
+.leg{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 4px;font-size:13.5px;color:#c3d0de}
+.leg span{display:inline-flex;align-items:center;gap:7px}
+.leg i{width:10px;height:10px;border-radius:50%}
+.csvg{width:100%;display:block;overflow:visible}
+.hb{display:grid;gap:12px;margin-top:16px}
+.hb .r{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.5em;gap:12px;align-items:center;font-size:14px;color:#c3d0de}
+.hb .t{height:24px;position:relative;background:rgba(255,255,255,.04);border-radius:6px}
+.hb .t::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:rgba(255,255,255,.25)}
+.hb .t i{position:absolute;top:0;bottom:0;border-radius:6px;transition:all .9s cubic-bezier(.4,0,.2,1)}
+.hb .v{font:13px var(--mono);color:#fff;text-align:right}
+.hb.one .t::before{left:0}
+.callout2{border:1px solid rgba(56,228,212,.3);background:rgba(56,228,212,.05);border-radius:14px;padding:20px 22px;margin:30px 0}
+.callout2 .mono{color:var(--teal);display:block;margin-bottom:6px}
+.callout2 p{margin:0;font-size:16.5px}
+.art ul.pl{padding-left:1.2em;color:#c3d0de;font-size:17px;line-height:1.7}
+.art ul.pl li{margin-bottom:10px}
+.fns{border-top:1px solid var(--line);margin-top:80px;padding-top:24px;font-size:14px;color:var(--mut)}
+.fns ol{padding-left:1.2em}.fns li{margin-bottom:10px}.fns a{color:var(--teal)}
+@media(max-width:600px){.kpis{grid-template-columns:minmax(0,1fr)}.hb .r{grid-template-columns:minmax(0,1fr) 5em}.hb .t{grid-column:1/-1;grid-row:2}.v2 .ln{grid-template-columns:minmax(0,1fr) 5em}.v2 .tr{grid-column:1/-1;grid-row:2}.vid{aspect-ratio:auto;min-height:420px}}
+footer{border-top:1px solid var(--line);padding:56px max(5vw,18px) 40px;background:var(--bg)}
+footer .in{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
+footer .big{font:400 clamp(30px,3.4vw,46px)/1.05 var(--serif);margin-bottom:12px}
+footer h4{font:12.5px var(--mono);color:var(--dim);font-weight:400;margin:6px 0 12px}
+footer a.f{display:block;color:var(--mut);text-decoration:none;padding:6px 0;font-size:15px}
+footer a.f:hover{color:#fff}
+footer .bot{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;font:12.5px var(--mono);color:var(--dim)}
+@media(max-width:760px){footer .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .in>div:first-child{grid-column:1/-1}}
+
+.bt tbody th,.bt thead th:first-child{position:sticky;left:0;z-index:1;background:#080d19}
+.bt thead th:first-child{z-index:2}
+@media(max-width:600px){.bt{min-width:720px}.bt tbody th{width:130px}.bt th,.bt td{padding:12px 10px}}
+@media(max-width:1000px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.proof div:nth-child(2){border-right:0}.proof div:nth-child(3){padding-left:0}}
+@media(min-width:1800px){body{zoom:1.15}}
+@media(min-width:2400px){body{zoom:1.3}}
+@media(min-width:3000px){body{zoom:1.5}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav aria-label="Main">
+  <a class="logo" href="#top" aria-label="HDIP home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#38e4d4"/><stop offset="1" stop-color="#ff2e7e"/></linearGradient></defs>
+      <path d="M16 4 28 10 16 16 4 10Z" fill="none" stroke="url(#lg)" stroke-width="1.6"/><path d="M4 15 16 21 28 15" fill="none" stroke="url(#lg)" stroke-width="1.6" opacity=".75"/><path d="M4 20 16 26 28 20" fill="none" stroke="url(#lg)" stroke-width="1.6" opacity=".5"/></svg>
+    HDIP
+  </a>
+  <a class="lk opt" href="#how">How it works</a>
+  <a class="lk opt" href="#estimate">Savings</a>
+  <a class="lk opt" href="#roadmap">Roadmap</a>
+  <a class="lk" href="#research" id="n-res">Research</a>
+  <a class="pill" href="#install" style="min-height:44px;margin-left:6px">Install</a>
+</nav>
+
+<main id="v-home">
+<header class="hero" id="top">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="in">
+    <h1>Same intent. <em>A fraction</em> of the tokens.</h1>
+    <div class="sub">
+      <p>The High Density Instruction Protocol sits between you and your agents, your local models and the cloud. You work the way you already do. It sends tighter requests and proves, call by call, what that saved.</p>
+      <div class="row">
+        <a class="pill" href="#install">Install HDIP Bridge</a>
+        <a class="pill ghost" href="#research">Read the research</a>
+      </div>
+    </div>
+  </div>
+  <div class="scrollcue" aria-hidden="true"></div>
+</header>
+
+<div class="rail" aria-label="Works with">
+  <div class="rl"><span class="mono">Agents and runtimes</span></div>
+  <div class="mq a"><ul><li style="--b:#D97757"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><span>Claude Code</span></li><li style="--b:#ffffff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></svg><span>Cursor</span><em>soon</em></li><li style="--b:#38e4d4"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 28 10 16 16 4 10Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 16 16 22 28 16" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 22 16 28 28 22" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/></svg><span>Your own agents</span></li><li style="--b:#7FC8FF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.796 0a6.93 6.93 0 0 0-4.91 2.019L5.451 5.455l3.273 3.27 3.432-3.432a2.284 2.284 0 0 1 3.277 0 2.28 2.28 0 0 1 0 3.275L12 12.001l3.273 3.273 3.433-3.435c2.692-2.692 2.692-7.127 0-9.82A6.92 6.92 0 0 0 13.796 0m-5.07 8.728-3.433 3.434c-2.692 2.693-2.692 7.126 0 9.819A6.92 6.92 0 0 0 10.203 24a6.93 6.93 0 0 0 4.911-2.02l3.432-3.432-3.271-3.272-3.433 3.433a2.284 2.284 0 0 1-3.277 0 2.28 2.28 0 0 1 0-3.276L12 12z"/></svg><span>LangChain</span></li><li style="--b:#ffffff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.361 10.26a.894.894 0 0 0-.558.47l-.072.148.001.207c0 .193.004.217.059.353.076.193.152.312.291.448.24.238.51.3.872.205a.86.86 0 0 0 .517-.436.752.752 0 0 0 .08-.498c-.064-.453-.33-.782-.724-.897a1.06 1.06 0 0 0-.466 0zm-9.203.005c-.305.096-.533.32-.65.639a1.187 1.187 0 0 0-.06.52c.057.309.31.59.598.667.362.095.632.033.872-.205.14-.136.215-.255.291-.448.055-.136.059-.16.059-.353l.001-.207-.072-.148a.894.894 0 0 0-.565-.472 1.02 1.02 0 0 0-.474.007Zm4.184 2c-.131.071-.223.25-.195.383.031.143.157.288.353.407.105.063.112.072.117.136.004.038-.01.146-.029.243-.02.094-.036.194-.036.222.002.074.07.195.143.253.064.052.076.054.255.059.164.005.198.001.264-.03.169-.082.212-.234.15-.525-.052-.243-.042-.28.087-.355.137-.08.281-.219.324-.314a.365.365 0 0 0-.175-.48.394.394 0 0 0-.181-.033c-.126 0-.207.03-.355.124l-.085.053-.053-.032c-.219-.13-.259-.145-.391-.143a.396.396 0 0 0-.193.032zm.39-2.195c-.373.036-.475.05-.654.086-.291.06-.68.195-.951.328-.94.46-1.589 1.226-1.787 2.114-.04.176-.045.234-.045.53 0 .294.005.357.043.524.264 1.16 1.332 2.017 2.714 2.173.3.033 1.596.033 1.896 0 1.11-.125 2.064-.727 2.493-1.571.114-.226.169-.372.22-.602.039-.167.044-.23.044-.523 0-.297-.005-.355-.045-.531-.288-1.29-1.539-2.304-3.072-2.497a6.873 6.873 0 0 0-.855-.031zm.645.937a3.283 3.283 0 0 1 1.44.514c.223.148.537.458.671.662.166.251.26.508.303.82.02.143.01.251-.043.482-.08.345-.332.705-.672.957a3.115 3.115 0 0 1-.689.348c-.382.122-.632.144-1.525.138-.582-.006-.686-.01-.853-.042-.57-.107-1.022-.334-1.35-.68-.264-.28-.385-.535-.45-.946-.03-.192.025-.509.137-.776.136-.326.488-.73.836-.963.403-.269.934-.46 1.422-.512.187-.02.586-.02.773-.002zm-5.503-11a1.653 1.653 0 0 0-.683.298C5.617.74 5.173 1.666 4.985 2.819c-.07.436-.119 1.04-.119 1.503 0 .544.064 1.24.155 1.721.02.107.031.202.023.208a8.12 8.12 0 0 1-.187.152 5.324 5.324 0 0 0-.949 1.02 5.49 5.49 0 0 0-.94 2.339 6.625 6.625 0 0 0-.023 1.357c.091.78.325 1.438.727 2.04l.13.195-.037.064c-.269.452-.498 1.105-.605 1.732-.084.496-.095.629-.095 1.294 0 .67.009.803.088 1.266.095.555.288 1.143.503 1.534.071.128.243.393.264.407.007.003-.014.067-.046.141a7.405 7.405 0 0 0-.548 1.873c-.062.417-.071.552-.071.991 0 .56.031.832.148 1.279L3.42 24h1.478l-.05-.091c-.297-.552-.325-1.575-.068-2.597.117-.472.25-.819.498-1.296l.148-.29v-.177c0-.165-.003-.184-.057-.293a.915.915 0 0 0-.194-.25 1.74 1.74 0 0 1-.385-.543c-.424-.92-.506-2.286-.208-3.451.124-.486.329-.918.544-1.154a.787.787 0 0 0 .223-.531c0-.195-.07-.355-.224-.522a3.136 3.136 0 0 1-.817-1.729c-.14-.96.114-2.005.69-2.834.563-.814 1.353-1.336 2.237-1.475.199-.033.57-.028.776.01.226.04.367.028.512-.041.179-.085.268-.19.374-.431.093-.215.165-.333.36-.576.234-.29.46-.489.822-.729.413-.27.884-.467 1.352-.561.17-.035.25-.04.569-.04.319 0 .398.005.569.04a4.07 4.07 0 0 1 1.914.997c.117.109.398.457.488.602.034.057.095.177.132.267.105.241.195.346.374.43.14.068.286.082.503.045.343-.058.607-.053.943.016 1.144.23 2.14 1.173 2.581 2.437.385 1.108.276 2.267-.296 3.153-.097.15-.193.27-.333.419-.301.322-.301.722-.001 1.053.493.539.801 1.866.708 3.036-.062.772-.26 1.463-.533 1.854a2.096 2.096 0 0 1-.224.258.916.916 0 0 0-.194.25c-.054.109-.057.128-.057.293v.178l.148.29c.248.476.38.823.498 1.295.253 1.008.231 2.01-.059 2.581a.845.845 0 0 0-.044.098c0 .006.329.009.732.009h.73l.02-.074.036-.134c.019-.076.057-.3.088-.516.029-.217.029-1.016 0-1.258-.11-.875-.295-1.57-.597-2.226-.032-.074-.053-.138-.046-.141.008-.005.057-.074.108-.152.376-.569.607-1.284.724-2.228.031-.26.031-1.378 0-1.628-.083-.645-.182-1.082-.348-1.525a6.083 6.083 0 0 0-.329-.7l-.038-.064.131-.194c.402-.604.636-1.262.727-2.04a6.625 6.625 0 0 0-.024-1.358 5.512 5.512 0 0 0-.939-2.339 5.325 5.325 0 0 0-.95-1.02 8.097 8.097 0 0 1-.186-.152.692.692 0 0 1 .023-.208c.208-1.087.201-2.443-.017-3.503-.19-.924-.535-1.658-.98-2.082-.354-.338-.716-.482-1.15-.455-.996.059-1.8 1.205-2.116 3.01a6.805 6.805 0 0 0-.097.726c0 .036-.007.066-.015.066a.96.96 0 0 1-.149-.078A4.857 4.857 0 0 0 12 3.03c-.832 0-1.687.243-2.456.698a.958.958 0 0 1-.148.078c-.008 0-.015-.03-.015-.066a6.71 6.71 0 0 0-.097-.725C8.997 1.392 8.337.319 7.46.048a2.096 2.096 0 0 0-.585-.041Zm.293 1.402c.248.197.523.759.682 1.388.03.113.06.244.069.292.007.047.026.152.041.233.067.365.098.76.102 1.24l.002.475-.12.175-.118.178h-.278c-.324 0-.646.041-.954.124l-.238.06c-.033.007-.038-.003-.057-.144a8.438 8.438 0 0 1 .016-2.323c.124-.788.413-1.501.696-1.711.067-.05.079-.049.157.013zm9.825-.012c.17.126.358.46.498.888.28.854.36 2.028.212 3.145-.019.14-.024.151-.057.144l-.238-.06a3.693 3.693 0 0 0-.954-.124h-.278l-.119-.178-.119-.175.002-.474c.004-.669.066-1.19.214-1.772.157-.623.434-1.185.68-1.382.078-.062.09-.063.159-.012z"/></svg><span>Ollama</span></li><li style="--b:#ffffff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.025 0c3.492 0 5.237 0 6.571.68a6.24 6.24 0 0 1 2.725 2.724C24 4.738 24 6.484 24 9.975v4.05c0 3.492 0 5.237-.68 6.571a6.24 6.24 0 0 1-2.724 2.725c-1.334.679-3.08.679-6.571.679h-4.05c-3.492 0-5.237 0-6.571-.68A6.24 6.24 0 0 1 .68 20.597C0 19.262 0 17.516 0 14.025v-4.05c0-3.492 0-5.237.68-6.571A6.23 6.23 0 0 1 3.404.68C4.738 0 6.484 0 9.975 0zM7.688 16.313a1.313 1.313 0 0 0 0 2.625h11.625a1.313 1.313 0 0 0 0-2.625zm-3-3.75a1.313 1.313 0 0 0 0 2.624h11.625a1.313 1.313 0 0 0 0-2.624zm3-3.75a1.313 1.313 0 0 0 0 2.624h11.625a1.313 1.313 0 0 0 0-2.624zm-3-3.75a1.313 1.313 0 0 0 0 2.625h11.625a1.313 1.313 0 0 0 0-2.625z"/></svg><span>LM Studio</span></li></ul><ul aria-hidden="true"><li style="--b:#D97757"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><span>Claude Code</span></li><li style="--b:#ffffff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></svg><span>Cursor</span><em>soon</em></li><li style="--b:#38e4d4"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 28 10 16 16 4 10Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 16 16 22 28 16" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 22 16 28 28 22" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/></svg><span>Your own agents</span></li><li style="--b:#7FC8FF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.796 0a6.93 6.93 0 0 0-4.91 2.019L5.451 5.455l3.273 3.27 3.432-3.432a2.284 2.284 0 0 1 3.277 0 2.28 2.28 0 0 1 0 3.275L12 12.001l3.273 3.273 3.433-3.435c2.692-2.692 2.692-7.127 0-9.82A6.92 6.92 0 0 0 13.796 0m-5.07 8.728-3.433 3.434c-2.692 2.693-2.692 7.126 0 9.819A6.92 6.92 0 0 0 10.203 24a6.93 6.93 0 0 0 4.911-2.02l3.432-3.432-3.271-3.272-3.433 3.433a2.284 2.284 0 0 1-3.277 0 2.28 2.28 0 0 1 0-3.276L12 12z"/></svg><span>LangChain</span></li><li style="--b:#ffffff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.361 10.26a.894.894 0 0 0-.558.47l-.072.148.001.207c0 .193.004.217.059.353.076.193.152.312.291.448.24.238.51.3.872.205a.86.86 0 0 0 .517-.436.752.752 0 0 0 .08-.498c-.064-.453-.33-.782-.724-.897a1.06 1.06 0 0 0-.466 0zm-9.203.005c-.305.096-.533.32-.65.639a1.187 1.187 0 0 0-.06.52c.057.309.31.59.598.667.362.095.632.033.872-.205.14-.136.215-.255.291-.448.055-.136.059-.16.059-.353l.001-.207-.072-.148a.894.894 0 0 0-.565-.472 1.02 1.02 0 0 0-.474.007Zm4.184 2c-.131.071-.223.25-.195.383.031.143.157.288.353.407.105.063.112.072.117.136.004.038-.01.146-.029.243-.02.094-.036.194-.036.222.002.074.07.195.143.253.064.052.076.054.255.059.164.005.198.001.264-.03.169-.082.212-.234.15-.525-.052-.243-.042-.28.087-.355.137-.08.281-.219.324-.314a.365.365 0 0 0-.175-.48.394.394 0 0 0-.181-.033c-.126 0-.207.03-.355.124l-.085.053-.053-.032c-.219-.13-.259-.145-.391-.143a.396.396 0 0 0-.193.032zm.39-2.195c-.373.036-.475.05-.654.086-.291.06-.68.195-.951.328-.94.46-1.589 1.226-1.787 2.114-.04.176-.045.234-.045.53 0 .294.005.357.043.524.264 1.16 1.332 2.017 2.714 2.173.3.033 1.596.033 1.896 0 1.11-.125 2.064-.727 2.493-1.571.114-.226.169-.372.22-.602.039-.167.044-.23.044-.523 0-.297-.005-.355-.045-.531-.288-1.29-1.539-2.304-3.072-2.497a6.873 6.873 0 0 0-.855-.031zm.645.937a3.283 3.283 0 0 1 1.44.514c.223.148.537.458.671.662.166.251.26.508.303.82.02.143.01.251-.043.482-.08.345-.332.705-.672.957a3.115 3.115 0 0 1-.689.348c-.382.122-.632.144-1.525.138-.582-.006-.686-.01-.853-.042-.57-.107-1.022-.334-1.35-.68-.264-.28-.385-.535-.45-.946-.03-.192.025-.509.137-.776.136-.326.488-.73.836-.963.403-.269.934-.46 1.422-.512.187-.02.586-.02.773-.002zm-5.503-11a1.653 1.653 0 0 0-.683.298C5.617.74 5.173 1.666 4.985 2.819c-.07.436-.119 1.04-.119 1.503 0 .544.064 1.24.155 1.721.02.107.031.202.023.208a8.12 8.12 0 0 1-.187.152 5.324 5.324 0 0 0-.949 1.02 5.49 5.49 0 0 0-.94 2.339 6.625 6.625 0 0 0-.023 1.357c.091.78.325 1.438.727 2.04l.13.195-.037.064c-.269.452-.498 1.105-.605 1.732-.084.496-.095.629-.095 1.294 0 .67.009.803.088 1.266.095.555.288 1.143.503 1.534.071.128.243.393.264.407.007.003-.014.067-.046.141a7.405 7.405 0 0 0-.548 1.873c-.062.417-.071.552-.071.991 0 .56.031.832.148 1.279L3.42 24h1.478l-.05-.091c-.297-.552-.325-1.575-.068-2.597.117-.472.25-.819.498-1.296l.148-.29v-.177c0-.165-.003-.184-.057-.293a.915.915 0 0 0-.194-.25 1.74 1.74 0 0 1-.385-.543c-.424-.92-.506-2.286-.208-3.451.124-.486.329-.918.544-1.154a.787.787 0 0 0 .223-.531c0-.195-.07-.355-.224-.522a3.136 3.136 0 0 1-.817-1.729c-.14-.96.114-2.005.69-2.834.563-.814 1.353-1.336 2.237-1.475.199-.033.57-.028.776.01.226.04.367.028.512-.041.179-.085.268-.19.374-.431.093-.215.165-.333.36-.576.234-.29.46-.489.822-.729.413-.27.884-.467 1.352-.561.17-.035.25-.04.569-.04.319 0 .398.005.569.04a4.07 4.07 0 0 1 1.914.997c.117.109.398.457.488.602.034.057.095.177.132.267.105.241.195.346.374.43.14.068.286.082.503.045.343-.058.607-.053.943.016 1.144.23 2.14 1.173 2.581 2.437.385 1.108.276 2.267-.296 3.153-.097.15-.193.27-.333.419-.301.322-.301.722-.001 1.053.493.539.801 1.866.708 3.036-.062.772-.26 1.463-.533 1.854a2.096 2.096 0 0 1-.224.258.916.916 0 0 0-.194.25c-.054.109-.057.128-.057.293v.178l.148.29c.248.476.38.823.498 1.295.253 1.008.231 2.01-.059 2.581a.845.845 0 0 0-.044.098c0 .006.329.009.732.009h.73l.02-.074.036-.134c.019-.076.057-.3.088-.516.029-.217.029-1.016 0-1.258-.11-.875-.295-1.57-.597-2.226-.032-.074-.053-.138-.046-.141.008-.005.057-.074.108-.152.376-.569.607-1.284.724-2.228.031-.26.031-1.378 0-1.628-.083-.645-.182-1.082-.348-1.525a6.083 6.083 0 0 0-.329-.7l-.038-.064.131-.194c.402-.604.636-1.262.727-2.04a6.625 6.625 0 0 0-.024-1.358 5.512 5.512 0 0 0-.939-2.339 5.325 5.325 0 0 0-.95-1.02 8.097 8.097 0 0 1-.186-.152.692.692 0 0 1 .023-.208c.208-1.087.201-2.443-.017-3.503-.19-.924-.535-1.658-.98-2.082-.354-.338-.716-.482-1.15-.455-.996.059-1.8 1.205-2.116 3.01a6.805 6.805 0 0 0-.097.726c0 .036-.007.066-.015.066a.96.96 0 0 1-.149-.078A4.857 4.857 0 0 0 12 3.03c-.832 0-1.687.243-2.456.698a.958.958 0 0 1-.148.078c-.008 0-.015-.03-.015-.066a6.71 6.71 0 0 0-.097-.725C8.997 1.392 8.337.319 7.46.048a2.096 2.096 0 0 0-.585-.041Zm.293 1.402c.248.197.523.759.682 1.388.03.113.06.244.069.292.007.047.026.152.041.233.067.365.098.76.102 1.24l.002.475-.12.175-.118.178h-.278c-.324 0-.646.041-.954.124l-.238.06c-.033.007-.038-.003-.057-.144a8.438 8.438 0 0 1 .016-2.323c.124-.788.413-1.501.696-1.711.067-.05.079-.049.157.013zm9.825-.012c.17.126.358.46.498.888.28.854.36 2.028.212 3.145-.019.14-.024.151-.057.144l-.238-.06a3.693 3.693 0 0 0-.954-.124h-.278l-.119-.178-.119-.175.002-.474c.004-.669.066-1.19.214-1.772.157-.623.434-1.185.68-1.382.078-.062.09-.063.159-.012z"/></svg><span>Ollama</span></li><li style="--b:#ffffff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.025 0c3.492 0 5.237 0 6.571.68a6.24 6.24 0 0 1 2.725 2.724C24 4.738 24 6.484 24 9.975v4.05c0 3.492 0 5.237-.68 6.571a6.24 6.24 0 0 1-2.724 2.725c-1.334.679-3.08.679-6.571.679h-4.05c-3.492 0-5.237 0-6.571-.68A6.24 6.24 0 0 1 .68 20.597C0 19.262 0 17.516 0 14.025v-4.05c0-3.492 0-5.237.68-6.571A6.23 6.23 0 0 1 3.404.68C4.738 0 6.484 0 9.975 0zM7.688 16.313a1.313 1.313 0 0 0 0 2.625h11.625a1.313 1.313 0 0 0 0-2.625zm-3-3.75a1.313 1.313 0 0 0 0 2.624h11.625a1.313 1.313 0 0 0 0-2.624zm3-3.75a1.313 1.313 0 0 0 0 2.624h11.625a1.313 1.313 0 0 0 0-2.624zm-3-3.75a1.313 1.313 0 0 0 0 2.625h11.625a1.313 1.313 0 0 0 0-2.625z"/></svg><span>LM Studio</span></li></ul><ul aria-hidden="true"><li style="--b:#D97757"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><span>Claude Code</span></li><li style="--b:#ffffff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></svg><span>Cursor</span><em>soon</em></li><li style="--b:#38e4d4"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 28 10 16 16 4 10Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 16 16 22 28 16" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 22 16 28 28 22" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/></svg><span>Your own agents</span></li><li style="--b:#7FC8FF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.796 0a6.93 6.93 0 0 0-4.91 2.019L5.451 5.455l3.273 3.27 3.432-3.432a2.284 2.284 0 0 1 3.277 0 2.28 2.28 0 0 1 0 3.275L12 12.001l3.273 3.273 3.433-3.435c2.692-2.692 2.692-7.127 0-9.82A6.92 6.92 0 0 0 13.796 0m-5.07 8.728-3.433 3.434c-2.692 2.693-2.692 7.126 0 9.819A6.92 6.92 0 0 0 10.203 24a6.93 6.93 0 0 0 4.911-2.02l3.432-3.432-3.271-3.272-3.433 3.433a2.284 2.284 0 0 1-3.277 0 2.28 2.28 0 0 1 0-3.276L12 12z"/></svg><span>LangChain</span></li><li style="--b:#ffffff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.361 10.26a.894.894 0 0 0-.558.47l-.072.148.001.207c0 .193.004.217.059.353.076.193.152.312.291.448.24.238.51.3.872.205a.86.86 0 0 0 .517-.436.752.752 0 0 0 .08-.498c-.064-.453-.33-.782-.724-.897a1.06 1.06 0 0 0-.466 0zm-9.203.005c-.305.096-.533.32-.65.639a1.187 1.187 0 0 0-.06.52c.057.309.31.59.598.667.362.095.632.033.872-.205.14-.136.215-.255.291-.448.055-.136.059-.16.059-.353l.001-.207-.072-.148a.894.894 0 0 0-.565-.472 1.02 1.02 0 0 0-.474.007Zm4.184 2c-.131.071-.223.25-.195.383.031.143.157.288.353.407.105.063.112.072.117.136.004.038-.01.146-.029.243-.02.094-.036.194-.036.222.002.074.07.195.143.253.064.052.076.054.255.059.164.005.198.001.264-.03.169-.082.212-.234.15-.525-.052-.243-.042-.28.087-.355.137-.08.281-.219.324-.314a.365.365 0 0 0-.175-.48.394.394 0 0 0-.181-.033c-.126 0-.207.03-.355.124l-.085.053-.053-.032c-.219-.13-.259-.145-.391-.143a.396.396 0 0 0-.193.032zm.39-2.195c-.373.036-.475.05-.654.086-.291.06-.68.195-.951.328-.94.46-1.589 1.226-1.787 2.114-.04.176-.045.234-.045.53 0 .294.005.357.043.524.264 1.16 1.332 2.017 2.714 2.173.3.033 1.596.033 1.896 0 1.11-.125 2.064-.727 2.493-1.571.114-.226.169-.372.22-.602.039-.167.044-.23.044-.523 0-.297-.005-.355-.045-.531-.288-1.29-1.539-2.304-3.072-2.497a6.873 6.873 0 0 0-.855-.031zm.645.937a3.283 3.283 0 0 1 1.44.514c.223.148.537.458.671.662.166.251.26.508.303.82.02.143.01.251-.043.482-.08.345-.332.705-.672.957a3.115 3.115 0 0 1-.689.348c-.382.122-.632.144-1.525.138-.582-.006-.686-.01-.853-.042-.57-.107-1.022-.334-1.35-.68-.264-.28-.385-.535-.45-.946-.03-.192.025-.509.137-.776.136-.326.488-.73.836-.963.403-.269.934-.46 1.422-.512.187-.02.586-.02.773-.002zm-5.503-11a1.653 1.653 0 0 0-.683.298C5.617.74 5.173 1.666 4.985 2.819c-.07.436-.119 1.04-.119 1.503 0 .544.064 1.24.155 1.721.02.107.031.202.023.208a8.12 8.12 0 0 1-.187.152 5.324 5.324 0 0 0-.949 1.02 5.49 5.49 0 0 0-.94 2.339 6.625 6.625 0 0 0-.023 1.357c.091.78.325 1.438.727 2.04l.13.195-.037.064c-.269.452-.498 1.105-.605 1.732-.084.496-.095.629-.095 1.294 0 .67.009.803.088 1.266.095.555.288 1.143.503 1.534.071.128.243.393.264.407.007.003-.014.067-.046.141a7.405 7.405 0 0 0-.548 1.873c-.062.417-.071.552-.071.991 0 .56.031.832.148 1.279L3.42 24h1.478l-.05-.091c-.297-.552-.325-1.575-.068-2.597.117-.472.25-.819.498-1.296l.148-.29v-.177c0-.165-.003-.184-.057-.293a.915.915 0 0 0-.194-.25 1.74 1.74 0 0 1-.385-.543c-.424-.92-.506-2.286-.208-3.451.124-.486.329-.918.544-1.154a.787.787 0 0 0 .223-.531c0-.195-.07-.355-.224-.522a3.136 3.136 0 0 1-.817-1.729c-.14-.96.114-2.005.69-2.834.563-.814 1.353-1.336 2.237-1.475.199-.033.57-.028.776.01.226.04.367.028.512-.041.179-.085.268-.19.374-.431.093-.215.165-.333.36-.576.234-.29.46-.489.822-.729.413-.27.884-.467 1.352-.561.17-.035.25-.04.569-.04.319 0 .398.005.569.04a4.07 4.07 0 0 1 1.914.997c.117.109.398.457.488.602.034.057.095.177.132.267.105.241.195.346.374.43.14.068.286.082.503.045.343-.058.607-.053.943.016 1.144.23 2.14 1.173 2.581 2.437.385 1.108.276 2.267-.296 3.153-.097.15-.193.27-.333.419-.301.322-.301.722-.001 1.053.493.539.801 1.866.708 3.036-.062.772-.26 1.463-.533 1.854a2.096 2.096 0 0 1-.224.258.916.916 0 0 0-.194.25c-.054.109-.057.128-.057.293v.178l.148.29c.248.476.38.823.498 1.295.253 1.008.231 2.01-.059 2.581a.845.845 0 0 0-.044.098c0 .006.329.009.732.009h.73l.02-.074.036-.134c.019-.076.057-.3.088-.516.029-.217.029-1.016 0-1.258-.11-.875-.295-1.57-.597-2.226-.032-.074-.053-.138-.046-.141.008-.005.057-.074.108-.152.376-.569.607-1.284.724-2.228.031-.26.031-1.378 0-1.628-.083-.645-.182-1.082-.348-1.525a6.083 6.083 0 0 0-.329-.7l-.038-.064.131-.194c.402-.604.636-1.262.727-2.04a6.625 6.625 0 0 0-.024-1.358 5.512 5.512 0 0 0-.939-2.339 5.325 5.325 0 0 0-.95-1.02 8.097 8.097 0 0 1-.186-.152.692.692 0 0 1 .023-.208c.208-1.087.201-2.443-.017-3.503-.19-.924-.535-1.658-.98-2.082-.354-.338-.716-.482-1.15-.455-.996.059-1.8 1.205-2.116 3.01a6.805 6.805 0 0 0-.097.726c0 .036-.007.066-.015.066a.96.96 0 0 1-.149-.078A4.857 4.857 0 0 0 12 3.03c-.832 0-1.687.243-2.456.698a.958.958 0 0 1-.148.078c-.008 0-.015-.03-.015-.066a6.71 6.71 0 0 0-.097-.725C8.997 1.392 8.337.319 7.46.048a2.096 2.096 0 0 0-.585-.041Zm.293 1.402c.248.197.523.759.682 1.388.03.113.06.244.069.292.007.047.026.152.041.233.067.365.098.76.102 1.24l.002.475-.12.175-.118.178h-.278c-.324 0-.646.041-.954.124l-.238.06c-.033.007-.038-.003-.057-.144a8.438 8.438 0 0 1 .016-2.323c.124-.788.413-1.501.696-1.711.067-.05.079-.049.157.013zm9.825-.012c.17.126.358.46.498.888.28.854.36 2.028.212 3.145-.019.14-.024.151-.057.144l-.238-.06a3.693 3.693 0 0 0-.954-.124h-.278l-.119-.178-.119-.175.002-.474c.004-.669.066-1.19.214-1.772.157-.623.434-1.185.68-1.382.078-.062.09-.063.159-.012z"/></svg><span>Ollama</span></li><li style="--b:#ffffff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.025 0c3.492 0 5.237 0 6.571.68a6.24 6.24 0 0 1 2.725 2.724C24 4.738 24 6.484 24 9.975v4.05c0 3.492 0 5.237-.68 6.571a6.24 6.24 0 0 1-2.724 2.725c-1.334.679-3.08.679-6.571.679h-4.05c-3.492 0-5.237 0-6.571-.68A6.24 6.24 0 0 1 .68 20.597C0 19.262 0 17.516 0 14.025v-4.05c0-3.492 0-5.237.68-6.571A6.23 6.23 0 0 1 3.404.68C4.738 0 6.484 0 9.975 0zM7.688 16.313a1.313 1.313 0 0 0 0 2.625h11.625a1.313 1.313 0 0 0 0-2.625zm-3-3.75a1.313 1.313 0 0 0 0 2.624h11.625a1.313 1.313 0 0 0 0-2.624zm3-3.75a1.313 1.313 0 0 0 0 2.624h11.625a1.313 1.313 0 0 0 0-2.624zm-3-3.75a1.313 1.313 0 0 0 0 2.625h11.625a1.313 1.313 0 0 0 0-2.625z"/></svg><span>LM Studio</span></li></ul></div>
+  <div class="rl"><span class="mono">Models</span></div>
+  <div class="mq b"><ul><li style="--b:#ffffff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></svg><span>Claude</span></li><li style="--b:#38e4d4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>ChatGPT</span></li><li style="--b:#8E75B2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg><span>Gemini</span></li><li style="--b:#6950EF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.919 14.545 20.817 9.17l1.47-2.544a.56.56 0 0 0 0-.566l-1.633-2.83a.57.57 0 0 0-.49-.283h-6.207L12.487.402a.57.57 0 0 0-.49-.284H8.732a.56.56 0 0 0-.49.284L5.139 5.775h-2.94a.56.56 0 0 0-.49.284L.077 8.887a.56.56 0 0 0 0 .567L3.18 14.83l-1.47 2.545a.56.56 0 0 0 0 .566l1.634 2.83a.57.57 0 0 0 .49.283h6.205l1.47 2.545a.57.57 0 0 0 .49.284h3.266a.57.57 0 0 0 .49-.284l3.104-5.375h2.94a.57.57 0 0 0 .49-.283l1.634-2.828a.55.55 0 0 0-.004-.568M8.733.686l1.634 2.828-1.634 2.828H21.8L20.164 9.17H7.425L5.63 6.06Zm1.306 19.801-6.205-.002 1.634-2.83h3.265L2.201 6.344h3.267q3.182 5.517 6.367 11.032zm10.124-5.66L18.53 12l-6.532 11.315-1.634-2.83c2.129-3.673 4.25-7.351 6.373-11.028h3.592l3.102 5.374z"/></svg><span>Qwen</span></li><li style="--b:#5786FE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.748 4.651c-.254-.124-.364.113-.512.233-.051.04-.094.09-.137.137-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.155-.708-.311-.955-.65-.172-.24-.219-.509-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.094.172.187.129.323-.082.28-.18.553-.266.833-.055.179-.137.218-.328.14a5.5 5.5 0 0 1-1.737-1.179c-.857-.828-1.631-1.743-2.597-2.46a12 12 0 0 0-.689-.47c-.985-.957.13-1.743.387-1.836.27-.098.094-.433-.778-.428-.872.003-1.67.295-2.687.685a3 3 0 0 1-.465.136 9.6 9.6 0 0 0-2.883-.101c-1.885.21-3.39 1.1-4.497 2.622C.082 8.776-.231 10.854.152 13.02c.403 2.284 1.568 4.175 3.36 5.653 1.857 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.132-.284 4.994-1.86.47.234.962.328 1.78.398.629.058 1.235-.031 1.705-.129.735-.155.684-.836.418-.961-2.155-1.004-1.682-.595-2.112-.926 1.095-1.295 2.768-3.598 3.284-6.733.05-.346.115-.834.108-1.114-.004-.171.035-.238.23-.257a4.2 4.2 0 0 0 1.545-.475c1.397-.763 1.96-2.016 2.093-3.517.02-.23-.004-.467-.247-.588M11.58 18.168c-2.088-1.642-3.101-2.183-3.52-2.16-.39.024-.32.472-.234.763.09.288.207.487.371.74.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.168-1.361-.801-2.5-1.86-3.301-3.306-.775-1.393-1.225-2.888-1.299-4.482-.02-.385.094-.522.477-.592a4.7 4.7 0 0 1 1.53-.038c2.131.311 3.946 1.264 5.467 2.774.868.86 1.525 1.887 2.202 2.89.72 1.066 1.494 2.082 2.48 2.915.348.291.626.513.892.677-.802.09-2.14.109-3.055-.615zm1.001-6.44a.306.306 0 0 1 .415-.287.3.3 0 0 1 .113.074.3.3 0 0 1 .086.214c0 .17-.136.307-.308.307a.303.303 0 0 1-.306-.307m3.11 1.596c-.2.081-.4.151-.591.16a1.25 1.25 0 0 1-.798-.254c-.274-.23-.47-.358-.551-.758a1.7 1.7 0 0 1 .015-.588c.07-.327-.007-.537-.238-.727-.188-.156-.426-.199-.689-.199a.6.6 0 0 1-.254-.078.253.253 0 0 1-.114-.358 1 1 0 0 1 .192-.21c.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.392.451.462.576.685.915.176.264.336.536.446.848.066.194-.02.353-.25.45"/></svg><span>DeepSeek</span></li><li style="--b:#FA520F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.143 3.429v3.428h-3.429v3.429h-3.428V6.857H6.857V3.43H3.43v13.714H0v3.428h10.286v-3.428H6.857v-3.429h3.429v3.429h3.429v-3.429h3.428v3.429h-3.428v3.428H24v-3.428h-3.43V3.429z"/></svg><span>Mistral</span></li></ul><ul aria-hidden="true"><li style="--b:#ffffff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></svg><span>Claude</span></li><li style="--b:#38e4d4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>ChatGPT</span></li><li style="--b:#8E75B2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg><span>Gemini</span></li><li style="--b:#6950EF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.919 14.545 20.817 9.17l1.47-2.544a.56.56 0 0 0 0-.566l-1.633-2.83a.57.57 0 0 0-.49-.283h-6.207L12.487.402a.57.57 0 0 0-.49-.284H8.732a.56.56 0 0 0-.49.284L5.139 5.775h-2.94a.56.56 0 0 0-.49.284L.077 8.887a.56.56 0 0 0 0 .567L3.18 14.83l-1.47 2.545a.56.56 0 0 0 0 .566l1.634 2.83a.57.57 0 0 0 .49.283h6.205l1.47 2.545a.57.57 0 0 0 .49.284h3.266a.57.57 0 0 0 .49-.284l3.104-5.375h2.94a.57.57 0 0 0 .49-.283l1.634-2.828a.55.55 0 0 0-.004-.568M8.733.686l1.634 2.828-1.634 2.828H21.8L20.164 9.17H7.425L5.63 6.06Zm1.306 19.801-6.205-.002 1.634-2.83h3.265L2.201 6.344h3.267q3.182 5.517 6.367 11.032zm10.124-5.66L18.53 12l-6.532 11.315-1.634-2.83c2.129-3.673 4.25-7.351 6.373-11.028h3.592l3.102 5.374z"/></svg><span>Qwen</span></li><li style="--b:#5786FE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.748 4.651c-.254-.124-.364.113-.512.233-.051.04-.094.09-.137.137-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.155-.708-.311-.955-.65-.172-.24-.219-.509-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.094.172.187.129.323-.082.28-.18.553-.266.833-.055.179-.137.218-.328.14a5.5 5.5 0 0 1-1.737-1.179c-.857-.828-1.631-1.743-2.597-2.46a12 12 0 0 0-.689-.47c-.985-.957.13-1.743.387-1.836.27-.098.094-.433-.778-.428-.872.003-1.67.295-2.687.685a3 3 0 0 1-.465.136 9.6 9.6 0 0 0-2.883-.101c-1.885.21-3.39 1.1-4.497 2.622C.082 8.776-.231 10.854.152 13.02c.403 2.284 1.568 4.175 3.36 5.653 1.857 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.132-.284 4.994-1.86.47.234.962.328 1.78.398.629.058 1.235-.031 1.705-.129.735-.155.684-.836.418-.961-2.155-1.004-1.682-.595-2.112-.926 1.095-1.295 2.768-3.598 3.284-6.733.05-.346.115-.834.108-1.114-.004-.171.035-.238.23-.257a4.2 4.2 0 0 0 1.545-.475c1.397-.763 1.96-2.016 2.093-3.517.02-.23-.004-.467-.247-.588M11.58 18.168c-2.088-1.642-3.101-2.183-3.52-2.16-.39.024-.32.472-.234.763.09.288.207.487.371.74.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.168-1.361-.801-2.5-1.86-3.301-3.306-.775-1.393-1.225-2.888-1.299-4.482-.02-.385.094-.522.477-.592a4.7 4.7 0 0 1 1.53-.038c2.131.311 3.946 1.264 5.467 2.774.868.86 1.525 1.887 2.202 2.89.72 1.066 1.494 2.082 2.48 2.915.348.291.626.513.892.677-.802.09-2.14.109-3.055-.615zm1.001-6.44a.306.306 0 0 1 .415-.287.3.3 0 0 1 .113.074.3.3 0 0 1 .086.214c0 .17-.136.307-.308.307a.303.303 0 0 1-.306-.307m3.11 1.596c-.2.081-.4.151-.591.16a1.25 1.25 0 0 1-.798-.254c-.274-.23-.47-.358-.551-.758a1.7 1.7 0 0 1 .015-.588c.07-.327-.007-.537-.238-.727-.188-.156-.426-.199-.689-.199a.6.6 0 0 1-.254-.078.253.253 0 0 1-.114-.358 1 1 0 0 1 .192-.21c.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.392.451.462.576.685.915.176.264.336.536.446.848.066.194-.02.353-.25.45"/></svg><span>DeepSeek</span></li><li style="--b:#FA520F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.143 3.429v3.428h-3.429v3.429h-3.428V6.857H6.857V3.43H3.43v13.714H0v3.428h10.286v-3.428H6.857v-3.429h3.429v3.429h3.429v-3.429h3.428v3.429h-3.428v3.428H24v-3.428h-3.43V3.429z"/></svg><span>Mistral</span></li></ul><ul aria-hidden="true"><li style="--b:#ffffff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></svg><span>Claude</span></li><li style="--b:#38e4d4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>ChatGPT</span></li><li style="--b:#8E75B2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg><span>Gemini</span></li><li style="--b:#6950EF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.919 14.545 20.817 9.17l1.47-2.544a.56.56 0 0 0 0-.566l-1.633-2.83a.57.57 0 0 0-.49-.283h-6.207L12.487.402a.57.57 0 0 0-.49-.284H8.732a.56.56 0 0 0-.49.284L5.139 5.775h-2.94a.56.56 0 0 0-.49.284L.077 8.887a.56.56 0 0 0 0 .567L3.18 14.83l-1.47 2.545a.56.56 0 0 0 0 .566l1.634 2.83a.57.57 0 0 0 .49.283h6.205l1.47 2.545a.57.57 0 0 0 .49.284h3.266a.57.57 0 0 0 .49-.284l3.104-5.375h2.94a.57.57 0 0 0 .49-.283l1.634-2.828a.55.55 0 0 0-.004-.568M8.733.686l1.634 2.828-1.634 2.828H21.8L20.164 9.17H7.425L5.63 6.06Zm1.306 19.801-6.205-.002 1.634-2.83h3.265L2.201 6.344h3.267q3.182 5.517 6.367 11.032zm10.124-5.66L18.53 12l-6.532 11.315-1.634-2.83c2.129-3.673 4.25-7.351 6.373-11.028h3.592l3.102 5.374z"/></svg><span>Qwen</span></li><li style="--b:#5786FE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.748 4.651c-.254-.124-.364.113-.512.233-.051.04-.094.09-.137.137-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.155-.708-.311-.955-.65-.172-.24-.219-.509-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.094.172.187.129.323-.082.28-.18.553-.266.833-.055.179-.137.218-.328.14a5.5 5.5 0 0 1-1.737-1.179c-.857-.828-1.631-1.743-2.597-2.46a12 12 0 0 0-.689-.47c-.985-.957.13-1.743.387-1.836.27-.098.094-.433-.778-.428-.872.003-1.67.295-2.687.685a3 3 0 0 1-.465.136 9.6 9.6 0 0 0-2.883-.101c-1.885.21-3.39 1.1-4.497 2.622C.082 8.776-.231 10.854.152 13.02c.403 2.284 1.568 4.175 3.36 5.653 1.857 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.132-.284 4.994-1.86.47.234.962.328 1.78.398.629.058 1.235-.031 1.705-.129.735-.155.684-.836.418-.961-2.155-1.004-1.682-.595-2.112-.926 1.095-1.295 2.768-3.598 3.284-6.733.05-.346.115-.834.108-1.114-.004-.171.035-.238.23-.257a4.2 4.2 0 0 0 1.545-.475c1.397-.763 1.96-2.016 2.093-3.517.02-.23-.004-.467-.247-.588M11.58 18.168c-2.088-1.642-3.101-2.183-3.52-2.16-.39.024-.32.472-.234.763.09.288.207.487.371.74.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.168-1.361-.801-2.5-1.86-3.301-3.306-.775-1.393-1.225-2.888-1.299-4.482-.02-.385.094-.522.477-.592a4.7 4.7 0 0 1 1.53-.038c2.131.311 3.946 1.264 5.467 2.774.868.86 1.525 1.887 2.202 2.89.72 1.066 1.494 2.082 2.48 2.915.348.291.626.513.892.677-.802.09-2.14.109-3.055-.615zm1.001-6.44a.306.306 0 0 1 .415-.287.3.3 0 0 1 .113.074.3.3 0 0 1 .086.214c0 .17-.136.307-.308.307a.303.303 0 0 1-.306-.307m3.11 1.596c-.2.081-.4.151-.591.16a1.25 1.25 0 0 1-.798-.254c-.274-.23-.47-.358-.551-.758a1.7 1.7 0 0 1 .015-.588c.07-.327-.007-.537-.238-.727-.188-.156-.426-.199-.689-.199a.6.6 0 0 1-.254-.078.253.253 0 0 1-.114-.358 1 1 0 0 1 .192-.21c.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.392.451.462.576.685.915.176.264.336.536.446.848.066.194-.02.353-.25.45"/></svg><span>DeepSeek</span></li><li style="--b:#FA520F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.143 3.429v3.428h-3.429v3.429h-3.428V6.857H6.857V3.43H3.43v13.714H0v3.428h10.286v-3.428H6.857v-3.429h3.429v3.429h3.429v-3.429h3.428v3.429h-3.428v3.428H24v-3.428h-3.43V3.429z"/></svg><span>Mistral</span></li></ul></div>
+</div>
+
+<section class="band" aria-labelledby="proof-h"><div class="in">
+  <div class="kicker">Measured, not promised</div>
+  <h2 id="proof-h">Most of what a model says,<br>nobody asked for.</h2>
+  <div class="proof">
+    <div><b>32–77<small>%</small></b><span>fewer output tokens, on every one of six models</span></div>
+    <div><b>21–52<small>%</small></b><span>lower cost per task, on the five billed models</span></div>
+    <div><b>55–80<small>%</small></b><span>smaller largest request in long chats, with no loss of recall</span></div>
+    <div><b>3 of 6</b><span>models held accuracy. On the other three it fell, and we show where.</span></div>
+  </div>
+  <p class="fine">Six models measured with and without HDIP, December 2026; six more pending. <a href="#research">Full results and limits</a></p>
+</div></section>
+
+<section class="band" id="how" style="background:var(--bg2)"><div class="in layers">
+  <canvas id="stack" aria-label="Four protocol layers stacked: you speak, it translates, it shapes the request, it proves it"></canvas>
+  <div>
+    <div class="kicker">How it works</div>
+    <h2>Four layers between your words and the model.</h2>
+    <p class="mut">Every request is shown before it is sent: what you wrote, and the compact instruction the model receives. You decide how much detail comes back.</p>
+    <ul class="steps" id="steps"></ul>
+  </div>
+</div></section>
+
+<section class="band"><div class="in race">
+  <div>
+    <div class="kicker">Head to head</div>
+    <h2>Watch the same question <em>race</em>.</h2>
+    <p class="mut">One request, sent as written and sent through the protocol, to the same model with the same settings. The replay is paced to our measured averages for the model with the largest saving.</p>
+  </div>
+  <div class="term" aria-label="Replay of a measured head-to-head run">
+    <div class="q">“Hi! Hope you're well. Could you explain how compound interest works and maybe give me an example? Thanks so much!”</div>
+    <div class="lane"><div class="top"><span>Sent as written</span><span class="mono" id="r1">0 tok · 0.0 s</span></div><div class="track"><div class="fill" id="f1"></div></div><div class="txt" id="x1"></div></div>
+    <div class="lane h"><div class="top"><span>Sent through HDIP</span><span class="mono" id="r2">0 tok · 0.0 s</span></div><div class="track"><div class="fill" id="f2"></div></div><div class="txt" id="x2"></div></div>
+    <div class="foot">Paced to measured means for Qwen3 4B on one local GPU: 1,521 vs 356 output tokens, 14.5 s vs 3.0 s per task · replay at 2× speed, answer text illustrative</div>
+  </div>
+</div></section>
+
+<section class="band estw" id="estimate"><div class="in">
+  <div class="kicker">Your savings</div>
+  <h2>What would it save <em>you</em>?</h2>
+  <p class="mut">Agents save the most, because they resend their whole history on every call. Pick the model you use most; the estimate uses what we measured for it.</p>
+  <div class="est">
+    <form class="glass" id="f" onsubmit="return false">
+      <fieldset><legend>Where do you use AI?</legend><div class="chips" id="where"></div></fieldset>
+      <fieldset><label class="l" for="model">Model you use most</label><select id="model"><option value="0">Claude Sonnet 5.5</option><option value="1">GPT-6.2 Sol</option><option value="2">Gemini 4 Neon</option><option value="3">DeepSeek V4.1 Flash</option><option value="4">Qwen3 235B</option><option value="5">Qwen3 4B (local)</option></select></fieldset>
+      <fieldset><label class="l" for="msgs">Requests a day <span class="rv" id="msgsv"></span></label><input type="range" id="msgs" min="5" max="400" step="5" value="60"></fieldset>
+      <fieldset><label class="l" for="wait">Typical wait for a full answer <span class="rv" id="waitv"></span></label><input type="range" id="wait" min="3" max="120" step="1" value="20"></fieldset>
+      <fieldset><label class="l" for="style">Your sessions are mostly</label>
+        <select id="style"><option value="0">Quick one-off questions</option><option value="0.5">A mix</option><option value="1" selected>Long agent sessions</option></select></fieldset>
+      <fieldset style="margin:0"><label class="l" for="spend">Monthly API spend, if you pay per token (USD)</label><input type="number" id="spend" min="0" step="10" value="0" inputmode="decimal"></fieldset>
+    </form>
+    <div class="glass" aria-live="polite">
+      <div class="outs">
+        <div><b id="o-time"></b><span>less waiting a month</span></div>
+        <div><b id="o-tok"></b><span>fewer tokens a month</span></div>
+        <div><b id="o-money"></b><span id="o-money-l"></span></div>
+      </div>
+      <ul class="where" id="o-where"></ul>
+      <p class="note">An estimate, not a quote. Uses the measured change for the model you pick: total tokens and time per task for one-off questions, the largest request in long chats for long sessions, and cost per task for the bill. A month is 30 days. Assumes about 800 tokens per one-off exchange and about 6,000 per turn of a long session. Accuracy changes too, in both directions; see the research page.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in mapw">
+  <div>
+    <div class="kicker">Where you save</div>
+    <h2>Agents first. Then local. Then cloud.</h2>
+    <p class="mut">One protocol, three tracks. Filled points are in preview today; hollow ones are planned or in research.</p>
+    <div class="key">
+      <div><i style="background:var(--pink);box-shadow:0 0 12px var(--pink)"></i>Agents, including Claude Code and Cursor</div>
+      <div><i style="background:var(--teal);box-shadow:0 0 12px var(--teal)"></i>Local models</div>
+      <div><i style="background:var(--vio);box-shadow:0 0 12px var(--vio)"></i>Cloud chat models</div>
+    </div>
+  </div>
+  <svg id="map" role="img" aria-label="Radial map of the three HDIP tracks and the tools in each"></svg>
+</div></section>
+
+<section class="band" id="roadmap" style="background:var(--bg2)"><div class="in">
+  <div class="kicker" style="justify-content:center">Roadmap</div>
+  <h2 style="text-align:center">Where we are, and what comes next.</h2>
+  <div class="road" id="road"></div>
+</div></section>
+
+<section class="band inst" id="install"><div class="in">
+  <div class="kicker">Install</div>
+  <h2>Running in a minute.<br>Nothing about how you work changes.</h2>
+  <div class="cards">
+    <div class="card" style="--c:var(--teal)">
+      <h3>HDIP Bridge app</h3>
+      <p>Runs on your computer. One local endpoint for Claude Code, your own agents, and Ollama or LM Studio, plus Studio and your savings history.</p>
+      <span class="flag">Download not live yet</span>
+      <button class="pill" type="button" data-msg="m1">Download for Windows</button>
+      <div class="msg" id="m1" role="status"></div>
+    </div>
+    <div class="card" style="--c:var(--pink)">
+      <h3>Browser extension</h3>
+      <p>For ChatGPT, Claude and Gemini on the web, in Chrome or Edge. An Optimize button, an Auto mode and a savings meter under every answer.</p>
+      <span class="flag">Store listing not live yet</span>
+      <button class="pill ghost" type="button" data-msg="m2">Add to Chrome</button>
+      <div class="msg" id="m2" role="status"></div>
+    </div>
+  </div>
+  <div class="three">
+    <div><span class="mono">Step one</span><b>Add it</b><p>One installer for the app, or one click from the store for the extension.</p></div>
+    <div><span class="mono">Step two</span><b>Point your tools at it</b><p>Set one address in Claude Code or your agent. In chat apps, press Optimize or turn on Auto.</p></div>
+    <div><span class="mono">Step three</span><b>Watch the meter</b><p>Tokens, time to first words and total time, per answer and per week.</p></div>
+  </div>
+</div></section>
+<section class="band" id="trademark" style="background:var(--bg2)"><div class="in">
+  <div class="kicker">Using the HDIP name</div>
+  <h2>An open protocol, <em>a protected name</em>.</h2>
+  <div class="three" style="margin-top:40px">
+    <div><span class="mono">Open to implement</span><b>Anyone can build on HDIP</b><p>The specification is free for anyone to implement, in any product, without asking.</p></div>
+    <div><span class="mono">Earned compatibility</span><b>"HDIP compatible"</b><p>Only implementations that pass the HDIP conformance levels, L1 to L4, may describe themselves as HDIP compatible.</p></div>
+    <div><span class="mono">Our products</span><b>HDIP-branded products are ours</b><p>Products that carry the HDIP name, including the HDIP Bridge app and extension, are made by the HDIP Project.</p></div>
+  </div>
+  <p class="fine">Questions about using the name: <a href="mailto:hello@hdip.ai">hello@hdip.ai</a></p>
+</div></section>
+</main>
+
+<main id="v-research" hidden>
+<article class="art">
+<div class="col">
+  <div class="date">15 December 2026 · Research</div>
+  <h1>Speaking to models in fewer words</h1>
+  <p class="lede">HDIP is a translator from human requests to the densest instruction each model reliably follows. Across six models it cut output by a third to three quarters. On three of them, accuracy paid for it.</p>
+  <div class="byline"><span>HDIP Project</span><span>Protocol version 0.1</span><span>Six models complete, six pending</span></div>
+  <div class="kpis">
+    <div><b>32–77%</b><span>fewer output tokens, across six models</span></div>
+    <div><b>21–52%</b><span>lower cost per task, on the five billed models</span></div>
+    <div><b>6 of 36</b><span>model and benchmark pairs lost accuracy significantly; 3 gained</span></div>
+  </div>
+  <ol class="toc2">
+    <li><a href="#research" data-go="r-what">What HDIP is</a></li>
+    <li><a href="#research" data-go="r-eval">Evaluating HDIP</a></li>
+    <li><a href="#research" data-go="r-quality">Where quality held and where it fell</a></li>
+    <li><a href="#research" data-go="r-dialects">Dialects: no single machine language</a></li>
+    <li><a href="#research" data-go="r-tools">Agents and large tool catalogues</a></li>
+    <li><a href="#research" data-go="r-limits">Limits and what comes next</a></li>
+  </ol>
+
+  <h2 id="r-what">What HDIP is</h2>
+  <p>People instruct language models in the language they use with each other. That language carries politeness and hedges, and it leaves out what a human listener would infer, above all how long the answer should be. Because a model writes its answer one token at a time, an unstated length is usually the most expensive part of a request.</p>
+  <p>HDIP states the operation, the object and every constraint, and nothing else. It defines one canonical form for an instruction, the instruction line, with a lossless rendering back to plain language, and it is written for each model in the dialect that model follows best.</p>
+</div>
+
+<figure class="wide">
+  <div class="vid v1" id="vid1">
+    <div class="stage">
+      <div class="say" id="v1say"></div>
+      <div class="line" id="v1line">⟦SUMM⟨quarterly_report⟩ |FMT:•list |LEN≤5• |¬jargon |AUD:executives⟧</div>
+      <div class="meta"><span>Request <b id="v1in">—</b></span><span>Answer budget <b id="v1out">unstated</b></span></div>
+      <div class="dial" id="v1dial"><span>Terse: Summarize quarterly report. ≤5 bullets. Avoid jargon.</span><span>Pseudo-code: summarize(report, max=5)</span><span>ASCII line: [[SUMM&lt;quarterly_report&gt;|LEN&lt;=5]]</span></div>
+    </div>
+    <button class="big" type="button" aria-label="Play illustration"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button>
+    <div class="bar"><button class="play" type="button" aria-label="Play or pause"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button><div class="prog"><i></i></div><span class="tc">0:00 / 0:12</span></div>
+  </div>
+  <figcaption class="cap">From what a person writes to the instruction line, then to the dialect each model reads. <i>Illustration; the request is an example written for this figure.</i></figcaption>
+</figure>
+
+<div class="col">
+  <p>Around the line, the protocol specifies four things a translator must do so that savings survive a whole session.</p>
+  <p><b>Output budgets with a quality floor.</b> Three detail levels set length ceilings per kind of task. A length the sender states always wins, and a budget that makes the answer fail the task counts as a regression, not a saving.</p>
+  <p><b>Conversation compaction.</b> Old tool output is trimmed, repeats are dropped and an early prefix is summarised, deterministically, so the same history always compacts to the same bytes.</p>
+  <p><b>Cache-safe requests.</b> Providers discount an exactly repeated prefix, so a rewriting layer must not change bytes early in the prompt.</p>
+  <p><b>Measurement.</b> Every claimed saving is reported next to a quality score, and results that came out worse are published.</p>
+  <p>The specification fixes formats, observable behaviour and measurement. It deliberately does not say how an implementation decides what to rewrite.</p>
+
+  <h2 id="r-eval">Evaluating HDIP</h2>
+  <p><b>Benchmark performance.</b> We ran a fixed suite on every model twice, as shipped and with HDIP in front of it. The table shows each model's score with HDIP, with the as-shipped score beneath. Efficiency improved on every model; accuracy held on three and fell on three.</p>
+</div>
+
+<div class="wide">
+  <div class="btw"><table class="bt" id="btab"></table></div>
+  <p class="tnote"><i style="background:rgba(56,228,212,.35)"></i>Significant gain <i style="background:rgba(255,46,126,.35)"></i>Significant loss: the paired 95% bootstrap interval excludes zero. Time, output and cost are means per task over all suites. Qwen3 4B runs locally on one 16 GB consumer GPU, so it has no cost. MT-Bench is on a 1 to 10 scale, judged blind by Claude Opus 5.5; it is not yet judged for the open models. Six further models are pending.</p>
+</div>
+
+<div class="col">
+  <p><b>Accuracy and speed together.</b> Each line runs from a model as shipped (hollow) to the same model with HDIP (filled). Up is more accurate; left is faster.</p>
+</div>
+<div class="wide">
+  <div class="ccard" id="c1">
+    <div class="ctabs" role="tablist" id="c1tabs"></div>
+    <div class="chead"><h3 id="c1t"></h3><span>Accuracy vs. time to full answer</span></div>
+    <div class="leg" id="c1leg"></div>
+    <svg class="csvg" id="c1svg" role="img" aria-label="Accuracy against time to full answer, as shipped and with HDIP, for six models"></svg>
+  </div>
+</div>
+
+<div class="col"><p><b>Where the savings come from.</b> The same four measures for every model, relative to the model as shipped.</p></div>
+<div class="wide">
+  <div class="ccard" id="c2">
+    <div class="ctabs" role="tablist" id="c2tabs"></div>
+    <div class="chead"><h3 id="c2t"></h3><span id="c2s"></span></div>
+    <div class="hb" id="c2bars"></div>
+  </div>
+</div>
+
+<div class="col">
+  <p><b>Long conversations.</b> They benefit twice: shorter answers slow the growth of the history, and compaction resets it. In the suite's long chats, the largest request shrank by 55 to 80 percent on every model, with no loss of recall.</p>
+</div>
+<figure class="wide">
+  <div class="vid v2" id="vid2">
+    <div class="stage">
+      <div class="turn" id="v2turn">Turn 0</div>
+      <div class="lanes">
+        <div class="ln"><span>As shipped</span><div class="tr"><i id="v2a"></i><em></em></div><span class="v" id="v2av">0</span></div>
+        <div class="ln h"><span>With HDIP</span><div class="tr"><i id="v2b"></i></div><span class="v" id="v2bv">0</span></div>
+      </div>
+      <p class="cap" style="text-align:center;margin:0">Size of each request in an 8,192-token context, local Qwen3 4B</p>
+    </div>
+    <button class="big" type="button" aria-label="Play illustration"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button>
+    <div class="bar"><button class="play" type="button" aria-label="Play or pause"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button><div class="prog"><i></i></div><span class="tc">0:00 / 0:12</span></div>
+  </div>
+  <figcaption class="cap">On the local model, the context fills after 7 turns as shipped and after 38 with HDIP. <i>Illustration paced to those two measured turn counts; request sizes between them are drawn, not measured.</i></figcaption>
+</figure>
+<div class="wide">
+  <div class="ccard" id="c3">
+    <div class="chead"><h3>Largest request in a long chat</h3><span>Tokens, as shipped vs. with HDIP</span></div>
+    <div class="hb one" id="c3bars"></div>
+  </div>
+</div>
+
+<div class="col">
+  <h2 id="r-quality">Where quality held and where it fell</h2>
+  <p>Accuracy did not move the same way on every model, and this is the main finding. Claude Sonnet 5.5, Gemini 4 Neon and DeepSeek V4.1 Flash held or gained on the exact-answer benchmarks. GPT-6.2 Sol, Qwen3 235B and Qwen3 4B lost.</p>
+  <p><b>Hard reasoning on the Qwen3 family.</b> On GPQA Diamond, Qwen3 4B lost 11.1 points and Qwen3 235B lost 7.1, while Gemini and DeepSeek gained 6.6 and 5.1 on the same benchmark. For this family, the default budget appears to remove reasoning the model needs.</p>
+  <p><b>Open-ended chat.</b> MT-Bench scores fell by 0.4 to 0.7 points on all three frontier models, and in blind pairwise comparisons the judge preferred the original answer 65 to 74 percent of the time. The default budget cuts the developed, multi-paragraph answers this benchmark rewards.</p>
+  <p><b>One instruction the translator overrode.</b> GPT-6.2 Sol lost 11 points on IFEval, all on one instruction type. Prompts that ask the model to repeat the request went from 15 of 15 correct to 0 of 15, because the output policy told the model not to restate the request. The sender's explicit instruction should have won; the specification now says so.</p>
+  <div class="callout2"><span class="mono">What this means</span><p>A translator needs a measured setting per model, not one default. Whether the protocol's quality floor and lighter tier remove these losses is the next measurement.</p></div>
+  <p>There was also one large gain. When one call of Qwen3 4B handed work to another as text, an HDIP brief raised accuracy from 56.7 to 98.3 percent.</p>
+
+  <h2 id="r-dialects">Dialects: no single machine language</h2>
+  <p>It is tempting to think a compact symbolic notation is simply what machines read best. Published work says otherwise: in one study, open models of 7B and 12B parameters obeyed none of four unexplained logic operators.<sup><a href="#research" data-go="fn2">2</a></sup> HDIP separates meaning from surface. A short reading test assigns each model the shortest form it follows about as well as plain prose.</p>
+</div>
+<div class="wide" style="max-width:860px">
+  <div class="btw"><table class="bt" id="dtab" style="min-width:560px"></table></div>
+  <p class="tnote">Share of 24 instructions with every hard constraint obeyed, by the form the instruction was written in. Input saving is against plain prose. The test is small, so these assignments may change.</p>
+</div>
+<div class="col">
+  <p>On three of seven models no dense form came close enough to prose, so the translator sends plain directives. Where a dense dialect is assigned, it saves 5 to 11 percent of input tokens. Most of what HDIP saves comes from stating constraints and an output budget explicitly, not from the notation.</p>
+
+  <h2 id="r-tools">Agents and large tool catalogues</h2>
+  <p>Agents pay for every tool definition loaded into context. We gave each model the same 14 tasks with catalogues of 50, 200 and 1,000 tools, and compared loading every definition with searching for tools on demand and with writing code against tool stubs.</p>
+</div>
+<div class="wide" style="max-width:860px">
+  <div class="btw"><table class="bt" id="ttab" style="min-width:560px"></table></div>
+  <p class="tnote">Tokens per solved task with 1,000 tools, and the share of 14 tasks solved. Best mode is the cheapest mode per solved task; DeepSeek V4.1 Flash is incomplete at this size and left out.</p>
+</div>
+<div class="col">
+  <p>At 1,000 tools the best mode used 19 to 36 times fewer tokens per solved task than loading every definition. Which mode is best depends on the model: search combined with code was cheapest on Claude Sonnet 5.5 and GPT-6.2 Sol, but solved only 57 percent of tasks on Gemini 4 Neon, where search alone kept 100 percent. HDIP treats the tool mode like a dialect: chosen per model, by measurement.</p>
+
+  <h2 id="r-limits">Limits and what comes next</h2>
+  <ul class="pl">
+    <li>Six of twelve planned models are complete. Every local model above 4B is still pending, so the local tier rests on one model.</li>
+    <li>Open-ended quality is judged for the three frontier models only, by one model judge that shares a vendor with one of them. There are no human ratings yet.</li>
+    <li>Each item was run once. Intervals are over items, not repeated runs.</li>
+    <li>The agent tasks, tool catalogues, long chats and reading-test instructions were written by the author. The public benchmarks are sampled, not run in full.</li>
+  </ul>
+  <p>Next we will complete the remaining six models, then test whether the lighter tier removes the chat-quality loss on frontier models and the reasoning loss on Qwen3. Results will be added to the same tables, including the ones that come out worse.</p>
+  <p><b>What we publish.</b> The problem, the protocol's formats, the evaluation design and every result, including the weak ones. Not how the reference implementation decides what to rewrite. To compare methods or run the evaluation on your own models, write to <a href="mailto:hello@hdip.ai" style="color:var(--teal)">hello@hdip.ai</a>.</p>
+
+  <div class="fns">
+    <ol>
+      <li id="fn1">P. Banerjea, "High Density Instruction Protocol (HDIP): a human-to-machine instruction language with per-model dialects", technical report, protocol version 0.1, December 2026. All figures here are taken from that report and its benchmark exports of 15 December 2026.</li>
+      <li id="fn2">E. van Gassen, "Semantic Compression of LLM Instructions via Symbolic Metalanguages", <a href="https://arxiv.org/abs/2601.07354">arXiv:2601.07354</a>, 2026. Table 6 reports 0% fidelity on all four operators for Gemma 3 12B and OLMo 3 7B.</li>
+    </ol>
+    <p style="font-size:14px">Benchmarks: GSM8K, GPQA Diamond, MMLU (200-item sample), MGSM in five languages, HumanEval, IFEval and MT-Bench. Open-ended answers were judged blind by Claude Opus 5.5.</p>
+  </div>
+</div>
+</article>
+</main>
+
+
+<footer><div class="in">
+  <div><div class="big">High Density<br>Instruction Protocol</div><p class="mut" style="font-size:15px">HDIP Bridge is its reference app.</p></div>
+  <div><h4>Product</h4><a class="f" href="#how">How it works</a><a class="f" href="#estimate">Savings</a><a class="f" href="#roadmap">Roadmap</a><a class="f" href="#install">Install</a><a class="f" href="#trademark">Using the HDIP name</a></div>
+  <div><h4>Research</h4><a class="f" href="#research">Overview</a><a class="f" href="#research" data-go="r-eval">Benchmarks</a><a class="f" href="#research" data-go="r-limits">Limits</a></div>
+  <div class="bot">Figures are from the December 2026 six-model benchmark unless marked otherwise. Product names and logos belong to their owners and show compatibility, not endorsement.</div>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C={teal:'#38e4d4',pink:'#ff2e7e',vio:'#9b7bff'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fit(cv){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d);const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);return{x,w:r.width,h:r.height}}
+const vis=new Map();
+const io=new IntersectionObserver(es=>es.forEach(e=>vis.set(e.target,e.isIntersecting)));
+
+/* hero: loose words stream into the protocol stack */
+const hero={cv:$('#cv'),parts:[],nodes:[[],[],[],[]],t:0};
+const WORDS=["hope you're well",'just','please','could you maybe','thanks so much','basically','I was wondering','sorry if','kind of','great question','in summary','let me know','feel free','to be honest','actually','I think','really','alternatives','recap','sign-off','in conclusion','happy to help','of course!'];
+const PL=[[C.teal,C.teal],[C.teal,C.vio],[C.vio,C.pink],[C.pink,C.pink]];
+function heroGeo(){const {w,h}=hero,m=w<860;const cx=m?w*.5:Math.min(w*.72,w/2+620),cy=m?h*.24:h*.42,W=m?Math.min(w*.3,200):Math.min(w*.17,300);return{cx,cy,W,H:W*.5,gap:W*.36,m}}
+function spawn(init){let u=Math.random()*2-1,v=(Math.random()*2-1)*(1-Math.abs(u));
+  return{x:init?Math.random()*hero.w*.6:-120-Math.random()*200,y:Math.random()*hero.h,L:Math.floor(Math.random()*4),u,v,
+  w:WORDS[Math.floor(Math.random()*WORDS.length)],s:.12+Math.random()*.18,p:init?Math.random()*.6:0,a:Math.random()*7,big:Math.random()<.35}}
+function heroInit(){hero.parts=Array.from({length:hero.w<700?36:70},()=>spawn(true))}
+function heroFrame(dt){
+  const {x,w,h}=hero;hero.t+=dt;const t=hero.t,g=heroGeo();x.clearRect(0,0,w,h);
+  x.strokeStyle='rgba(120,160,220,.05)';x.lineWidth=1;
+  for(let i=-12;i<=12;i++){x.beginPath();x.moveTo(g.cx+i*g.W*.25,g.cy+g.gap*2.6);x.lineTo(g.cx+i*g.W*.9,h);x.stroke()}
+  const ys=[0,1,2,3].map(i=>g.cy+(i-1.5)*g.gap+(RM?0:Math.sin(t*.8+i*.9)*4));
+  x.strokeStyle='rgba(155,123,255,.18)';
+  for(const k of [-1,1]){x.beginPath();x.moveTo(g.cx+k*g.W*.6,ys[0]);x.lineTo(g.cx+k*g.W*.6,ys[3]);x.stroke()}
+  for(let i=3;i>=0;i--){
+    const y=ys[i],gl=.5+.5*Math.sin(t*1.2-i*.8),gr=x.createLinearGradient(g.cx-g.W,y,g.cx+g.W,y);gr.addColorStop(0,PL[i][0]);gr.addColorStop(1,PL[i][1]);
+    x.beginPath();x.moveTo(g.cx-g.W,y);x.lineTo(g.cx,y-g.H);x.lineTo(g.cx+g.W,y);x.lineTo(g.cx,y+g.H);x.closePath();
+    x.fillStyle='rgba(20,40,80,'+(.12+gl*.08)+')';x.fill();
+    x.strokeStyle=gr;x.globalAlpha=.55+gl*.45;x.lineWidth=1.4;x.stroke();x.globalAlpha=.15+gl*.18;x.lineWidth=7;x.stroke();x.globalAlpha=1;
+  }
+  for(let i=0;i<4;i++){
+    const ns=hero.nodes[i];x.strokeStyle=i<2?'rgba(56,228,212,.22)':'rgba(255,46,126,.22)';x.lineWidth=.8;
+    for(let a=0;a<ns.length;a++)for(let b=a+1;b<Math.min(ns.length,a+4);b++){const A=ns[a],B=ns[b];x.beginPath();x.moveTo(g.cx+A.u*g.W*.9,ys[i]+A.v*g.H*.9);x.lineTo(g.cx+B.u*g.W*.9,ys[i]+B.v*g.H*.9);x.stroke()}
+    for(const n of ns){n.life-=dt*.08;const px=g.cx+n.u*g.W*.9,py=ys[i]+n.v*g.H*.9,al=Math.max(0,n.life);
+      x.fillStyle=PL[i][1];x.globalAlpha=al;x.beginPath();x.arc(px,py,1.8,0,7);x.fill();x.globalAlpha=al*.25;x.beginPath();x.arc(px,py,6,0,7);x.fill();x.globalAlpha=1}
+    hero.nodes[i]=ns.filter(n=>n.life>0).slice(-22);
+  }
+  x.textBaseline='middle';x.textAlign='left';
+  for(const p of hero.parts){
+    const tx=g.cx+p.u*g.W*.9,ty=ys[p.L]+p.v*g.H*.9;
+    if(p.p<1){p.x+=(RM?0:1)*(60+p.s*80)*dt;p.y+=Math.sin(t*.7+p.a)*6*dt;if(p.x>w*(g.m?.25:.42))p.p+=dt*p.s*2.2}
+    const k=Math.min(1,p.p),e=k*k*(3-2*k),px=p.x+(tx-p.x)*e,py=p.y+(ty-p.y)*e,fade=Math.max(0,Math.min(1,(p.x+120)/200));
+    if(k<.55){x.globalAlpha=(1-k/.55)*.55*fade;x.fillStyle='#9fb3c9';x.font=(p.big?15:12.5)+'px Geist, sans-serif';x.fillText(p.w,px+6,py)}
+    x.globalAlpha=(.35+k*.65)*fade;x.fillStyle=k>.5?PL[p.L][1]:'#cfe0f0';x.beginPath();x.arc(px,py,1.2+k*1.4,0,7);x.fill();x.globalAlpha=1;
+    if(p.p>=1){hero.nodes[p.L].push({u:p.u,v:p.v,life:1});Object.assign(p,spawn(false))}
+  }
+  if(!g.m)for(const [l,v,ox,oy,i] of [['Output tokens','−32 to −77%',-1.6,-1.25,0],['Cost per task','−21 to −52%',1.4,-.45,1],['Accuracy held','3 of 6 models',-1.55,1.3,3]]){
+    const ax=g.cx+ox*g.W,ay=g.cy+oy*g.gap*1.4,bx=g.cx+(ox>0?.55:-.55)*g.W,by=ys[i];
+    x.strokeStyle='rgba(200,220,240,.25)';x.lineWidth=1;x.beginPath();x.moveTo(ax+(ox>0?-6:6),ay);x.lineTo(bx,by);x.stroke();
+    x.fillStyle='rgba(200,220,240,.7)';x.beginPath();x.arc(bx,by,2.5,0,7);x.fill();
+    x.textAlign=ox>0?'left':'right';x.fillStyle='#8b9db3';x.font='12.5px "Geist Mono", monospace';x.fillText(l,ax,ay-12);
+    x.fillStyle='#fff';x.font='24px "Instrument Serif", serif';x.fillText(v,ax,ay+12);x.textAlign='left';
+  }
+}
+
+/* how it works: stack */
+const STEPS=[['You speak','Any language, any tone, as long as you like. Agents send what they always send.',C.teal],
+ ['It translates','Your intent is kept. The padding is dropped. You can read the result before it leaves.',C.teal],
+ ['It shapes the request','Right-sized answers, shorter history, instructions that keep provider caches warm.',C.vio],
+ ['It proves it','Every call is measured head-to-head or clearly marked as an estimate, with its assumptions.',C.pink]];
+let active=0;
+$('#steps').innerHTML=STEPS.map((s,i)=>`<li style="--c:${s[2]}" class="${i?'':'on'}"><button type="button" data-i="${i}" aria-expanded="${!i}"><i>${i+1}</i><b>${s[0]}</b><span>${s[1]}</span></button></li>`).join('');
+const stack={cv:$('#stack'),t:0,hold:0,sp:0};
+const setStep=i=>{active=i;$$('#steps li').forEach((li,k)=>{li.classList.toggle('on',k===i);li.querySelector('button').setAttribute('aria-expanded',k===i)});if(RM&&stack.x)stackFrame(0)};
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setStep(+b.dataset.i);stack.hold=6}});
+function stackFrame(dt){
+  const {x,w,h}=stack;stack.t+=dt;
+  if(!RM){if(stack.hold>0)stack.hold-=dt;else{stack.sp+=dt;if(stack.sp>4.5){stack.sp=0;setStep((active+1)%4)}}}
+  if(!stack.on)stack.on=[1,0,0,0];
+  for(let i=0;i<4;i++){const tg=i===active?1:0;stack.on[i]=RM?tg:stack.on[i]+(tg-stack.on[i])*Math.min(1,dt*5)}
+  x.clearRect(0,0,w,h);
+  const lab=w>=440,cx=lab?w*.36:w*.5,W=Math.min(lab?w*.27:w*.4,240),gap=Math.min(h*.19,W*.62),H=Math.min(W*.4,gap*.78),cy0=h*.5-1.5*gap;
+  const ys=[0,1,2,3].map(i=>cy0+i*gap-stack.on[i]*8);
+  for(let i=3;i>=0;i--){
+    const e=stack.on[i],col=STEPS[i][2],y=ys[i];
+    if(e>.01){const gr=x.createRadialGradient(cx,y,0,cx,y,W*1.05);gr.addColorStop(0,col+Math.round(e*48).toString(16).padStart(2,'0'));gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(cx-W*1.1,y-H*2.2,W*2.2,H*4.4)}
+    x.beginPath();x.moveTo(cx-W,y);x.lineTo(cx,y-H);x.lineTo(cx+W,y);x.lineTo(cx,y+H);x.closePath();
+    x.globalAlpha=1;x.fillStyle=`rgb(${10+e*12|0},${17+e*18|0},${32+e*26|0})`;x.fill();
+    x.strokeStyle=col;x.globalAlpha=.35+.65*e;x.lineWidth=1.1+.7*e;x.stroke();
+    const n=[16,11,7,4][i];
+    for(let j=0;j<n;j++){const a=j*2.399+i,r=Math.sqrt((j+.5)/n)*.8;let u=Math.cos(a)*r,v=Math.sin(a)*r;const s=Math.abs(u)+Math.abs(v);if(s>.85){u*=.85/s;v*=.85/s}
+      x.fillStyle=col;x.globalAlpha=.4+.55*e;x.beginPath();x.arc(cx+u*W,y+v*H,1.6+.7*e,0,7);x.fill()}
+    if(lab){const lx=cx+W+18,ly=y;x.globalAlpha=.3+.5*e;x.strokeStyle=col;x.lineWidth=1;x.beginPath();x.moveTo(cx+W+4,y);x.lineTo(lx-4,ly);x.stroke();
+      x.globalAlpha=1;x.font='12px "Geist Mono", monospace';x.textAlign='left';x.textBaseline='middle';
+      x.fillStyle=e>.5?'#fff':'#62748a';x.fillText((i+1)+'  '+STEPS[i][0],lx,ly)}
+  }
+  /* a packet travelling down through the layers */
+  if(!RM){const p=(stack.t*.45)%1,k=Math.min(3,Math.floor(p*4)),f=p*4-k,y0=ys[k]-H*.0,y1=k<3?ys[k+1]:ys[3]+gap*.6;
+    x.globalAlpha=Math.sin(p*Math.PI)*.9;x.fillStyle='#fff';x.beginPath();x.arc(cx,y0+(y1-y0)*f,2.4,0,7);x.fill()}
+  x.globalAlpha=1;
+}
+
+/* proof band count-up */
+(()=>{const bs=[...document.querySelectorAll('.proof b')];if(!bs.length)return;
+ const items=bs.map(b=>{const t=b.firstChild;return{t,txt:t.nodeValue,nums:(t.nodeValue.match(/\d+/g)||[]).map(Number)}});
+ const show=(it,k)=>{let i=0;it.t.nodeValue=it.txt.replace(/\d+/g,()=>Math.round(it.nums[i++]*k))};
+ if(RM)return;
+ items.forEach(it=>show(it,0));
+ const ob=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;ob.disconnect();
+  const t0=performance.now();bs.forEach((b,i)=>b.parentNode.style.setProperty('--d',i*.15+'s'));document.querySelector('.proof').classList.add('go');
+  const tick=now=>{let done=true;items.forEach((it,i)=>{const p=Math.max(0,Math.min(1,(now-t0-i*150)/1400));if(p<1)done=false;show(it,1-Math.pow(1-p,3))});if(!done)requestAnimationFrame(tick)};requestAnimationFrame(tick)},{threshold:.4});
+ ob.observe(document.querySelector('.proof'));})();
+
+const loops=[[hero,heroFrame],[stack,stackFrame]];
+function resize(){for(const [o,f] of loops){if(o.cv.closest('[hidden]'))continue;Object.assign(o,fit(o.cv));if(o===hero&&!hero.parts.length){heroInit();if(RM)hero.parts.forEach(p=>p.p=Math.random())}if(RM)f(.016)}}
+const cro=new ResizeObserver(resize);for(const [o] of loops){cro.observe(o.cv);io.observe(o.cv)}
+let last=performance.now();
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;for(const [o,f] of loops)if(o.x&&vis.get(o.cv))f(dt);requestAnimationFrame(tick)}
+if(!RM)requestAnimationFrame(tick);
+
+/* race */
+const LONG="Of course! I'd be happy to help. Compound interest is interest calculated on both the initial principal and the interest that has already been added. Think of it as interest on interest. Here's a simple example: if you invest $1,000 at 5% a year, after year one you have $1,050; in year two you earn 5% of $1,050... Let me also walk you through the formula A = P(1 + r/n)^nt, a few alternative scenarios, a comparison with simple interest, and some tips...";
+const SHORT="Interest on principal plus past interest. $1,000 at 5%/yr: $1,050 after 1 yr, $1,102.50 after 2, $1,628.89 after 10. Formula: A = P(1+r/n)^(nt).";
+const A={tok:1521,sec:14.5},B={tok:356,sec:3.0};
+function lane(n,o,txt,r){const p=Math.min(1,r/o.sec);$('#f'+n).style.width=(p*o.sec/A.sec*100)+'%';$('#r'+n).textContent=Math.round(p*o.tok)+' tok · '+Math.min(r,o.sec).toFixed(1)+' s';$('#x'+n).textContent=txt.slice(0,Math.round(p*txt.length))+(p<1?'▍':'')}
+const raceDraw=r=>{lane(1,A,LONG,r);lane(2,B,SHORT,r)};
+const term=$('.term');io.observe(term);
+if(RM)raceDraw(A.sec);else{let t0=null;const st=ts=>{if(!vis.get(term))t0=null;else{if(t0===null)t0=ts;const r=(ts-t0)/500;raceDraw(Math.min(r,A.sec));if(r>A.sec+3)t0=null}requestAnimationFrame(st)};requestAnimationFrame(st)}
+
+/* radial map */
+const TR=[{n:'Agents',c:C.pink,k:[['Claude Code',1],['Your own agents',1],['Cursor',0],['Agent to agent',0],['Latent exchange',0]]},
+ {n:'Local',c:C.teal,k:[['Ollama',1],['LM Studio',1],['Any local server',1],['Hidden-state study',0]]},
+ {n:'Cloud',c:C.vio,k:[['ChatGPT web',1],['Claude web',1],['Gemini web',1],['Cloud APIs',1]]}];
+function drawMap(){
+  const svg=$('#map'),W=svg.clientWidth||600,sm=W<520,H=Math.min(W,640),cx=W/2,cy=H/2,R=Math.min(W,H)/2-(sm?100:118);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';
+  const tot=TR.reduce((s,t)=>s+t.k.length,0),fs=sm?11:13.5;let idx=0,li=0;
+  let back=`<circle class="ring" cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="rgba(160,190,230,.12)"/><g class="spin" style="transform-origin:${cx}px ${cy}px"><circle cx="${cx}" cy="${cy}" r="${R*.45}" fill="none" stroke="rgba(160,190,230,.14)" stroke-dasharray="2 6"/></g>`,lines='',dots='',hubs='',pulses='';
+  TR.forEach((t,ti)=>{
+    const am=((idx+t.k.length/2)/tot)*Math.PI*2-Math.PI/2,hx=cx+Math.cos(am)*R*.45,hy=cy+Math.sin(am)*R*.45;
+    lines+=`<path class="dr" data-t="${ti}" pathLength="1" d="M${cx},${cy} L${hx},${hy}" stroke="${t.c}" stroke-width="1.6" fill="none" style="--d:${ti*.12}s;opacity:.8"/>`;
+    t.k.forEach(([lab,live],ki)=>{
+      const a=(idx+.5)/tot*Math.PI*2-Math.PI/2,lx=cx+Math.cos(a)*R,ly=cy+Math.sin(a)*R,mx=cx+Math.cos(a)*R*.75,my=cy+Math.sin(a)*R*.75,d=.45+ti*.12+ki*.08;
+      const id=`mp${idx}`;
+      lines+=`<path id="${id}" class="dr" data-t="${ti}" pathLength="1" d="M${cx},${cy} L${hx},${hy} Q${mx},${my} ${lx},${ly}" fill="none" stroke="${t.c}" stroke-width="1" style="--d:${d}s;opacity:${live?.7:.3}"${live?'':' stroke-dasharray="0"'}/>`;
+      dots+=`<g class="lf" data-t="${ti}" style="--d:${d+.5}s"><circle cx="${lx}" cy="${ly}" r="5.5" fill="${live?t.c:'#04070f'}" stroke="${t.c}" stroke-width="1.5"/>${live?`<circle class="halo" cx="${lx}" cy="${ly}" r="5.5" fill="none" stroke="${t.c}" style="transform-origin:${lx}px ${ly}px;animation-delay:${(li*.7)%5}s"/>`:''}`;
+      const deg=a*180/Math.PI,flip=Math.cos(a)<0,tx=cx+Math.cos(a)*(R+13),ty=cy+Math.sin(a)*(R+13);
+      dots+=`<text x="${tx}" y="${ty}" transform="rotate(${flip?deg+180:deg} ${tx} ${ty})" text-anchor="${flip?'end':'start'}" dominant-baseline="middle" fill="${live?'#e9f1f8':'#8b9db3'}" font-size="${fs}" font-family="Geist, sans-serif">${esc(lab)}</text></g>`;
+      if(live&&!RM){const dur=2.6+(li%3)*.6,beg=(li*1.37)%6;
+        pulses+=`<circle class="pu" r="2.6" fill="#fff" style="filter:drop-shadow(0 0 5px ${t.c})" opacity="0"><animateMotion dur="${dur}s" begin="${beg}s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".4 0 .2 1"><mpath href="#${id}"/></animateMotion><animate attributeName="opacity" dur="${dur}s" begin="${beg}s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.1;.85;1"/></circle>`;li++}
+      else if(!live&&!RM){pulses+=`<circle r="2" fill="${t.c}" opacity="0"><animateMotion dur="5.5s" begin="${(idx*.9)%5}s" repeatCount="indefinite"><mpath href="#${id}"/></animateMotion><animate attributeName="opacity" dur="5.5s" begin="${(idx*.9)%5}s" repeatCount="indefinite" values="0;.5;.5;0" keyTimes="0;.15;.8;1"/></circle>`}
+      idx++;
+    });
+    hubs+=`<g class="hub lf" data-t="${ti}" style="--d:${.3+ti*.12}s;cursor:pointer" tabindex="0" role="button" aria-label="Highlight ${t.n} track"><circle class="beat" cx="${hx}" cy="${hy}" r="9" fill="none" stroke="${t.c}" style="transform-origin:${hx}px ${hy}px;animation-delay:${ti*.6}s"/><circle cx="${hx}" cy="${hy}" r="9" fill="#04070f" stroke="${t.c}" stroke-width="2"/><text x="${hx}" y="${hy+(Math.sin(am)>0?26:-18)}" text-anchor="middle" fill="#fff" font-size="${sm?13:16}" font-weight="600" font-family="Geist, sans-serif">${t.n}</text></g>`;
+  });
+  const core=`<g class="core"><circle class="beat" cx="${cx}" cy="${cy}" r="24" fill="none" stroke="#38e4d4" style="transform-origin:${cx}px ${cy}px"/><circle cx="${cx}" cy="${cy}" r="24" fill="#0b1426" stroke="url(#lg)" stroke-width="1.6"/><text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="11" font-family="Geist Mono, monospace">HDIP</text></g>`;
+  svg.innerHTML=back+lines+pulses+dots+hubs+core;
+  svg.querySelectorAll('[data-t]').forEach(el=>{const on=()=>svg.dataset.f=el.dataset.t,off=()=>delete svg.dataset.f;el.addEventListener('mouseenter',on);el.addEventListener('mouseleave',off);el.addEventListener('focus',on);el.addEventListener('blur',off)});
+}
+const mio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');mio.unobserve(e.target)}}),{threshold:.3});
+mio.observe($('#map'));
+const mro=new ResizeObserver(drawMap);mro.observe($('#map'));
+
+/* roadmap */
+const RD=[['done','Done','Early local benchmarks','First paired runs on one local 12B model, which shaped the protocol.'],
+ ['done','Done','Six-model benchmark','Output down 32 to 77 percent on every model; accuracy held on three and fell on three. All results published.'],
+ ['done','Done','HDIP Bridge preview','Local app and endpoint, plus a browser extension for ChatGPT, Claude and Gemini, with live savings metering.'],
+ ['now','Now','Coding agents','Claude Code first, then Cursor. Measuring savings on real agent sessions, where history resends dominate.'],
+ ['','Next','Local models at scale','More open models and tasks, independent quality judging, and the first hidden-state experiments.'],
+ ['','Next','Cloud chat models','Head-to-head results on Claude, OpenAI and Gemini through their APIs and web apps.'],
+ ['','Research','Agent to agent','Dense protocol messages between agents, then latent exchange on open-weights models.']];
+$('#road').innerHTML=RD.map(([c,s,t,d])=>`<div class="ms ${c}"><div class="h"><span class="mono">${s}</span><b>${t}</b></div><span class="dot"></span><div class="d"><p>${d}</p></div></div>`).join('');
+
+/* research: data from the audited exports (15 Dec 2026) */
+const M=[
+ {n:'Claude Sonnet 5.5',s:'Frontier, hosted',c:'#ff2e7e',t:[5.0,3.2],o:[558,323],cost:-35.9,peak:[14580,4287],acc:0.0,
+  q:{gsm8k:[98.0,97.3,0],gpqa:[89.9,91.4,0],mmlu:[95.5,95.0,0],mgsm:[97.3,96.0,0],humaneval:[99.4,98.8,0],ifeval:[84.5,86.0,0],mtbench:[8.7,8.3,-1],a2a:[98.3,98.3,0]}},
+ {n:'GPT-6.2 Sol',s:'Frontier, hosted',c:'#e9f1f8',t:[3.8,3.5],o:[177,120],cost:-20.9,peak:[4299,1948],acc:-2.8,
+  q:{gsm8k:[98.7,98.7,0],gpqa:[93.9,93.9,0],mmlu:[96.0,96.0,0],mgsm:[97.3,95.3,0],humaneval:[95.1,91.5,0],ifeval:[96.0,85.0,-1],mtbench:[8.5,8.1,-1],a2a:[100,100,0]}},
+ {n:'Gemini 4 Neon',s:'Frontier, hosted',c:'#9b7bff',t:[12.4,8.9],o:[1438,933],cost:-33.4,peak:[8965,2449],acc:0.6,
+  q:{gsm8k:[97.3,98.0,0],gpqa:[89.4,96.0,1],mmlu:[97.0,97.0,0],mgsm:[99.3,98.7,0],humaneval:[99.4,98.2,0],ifeval:[98.0,96.0,-1],mtbench:[8.9,8.2,-1],a2a:[100,100,0]}},
+ {n:'DeepSeek V4.1 Flash',s:'Open, via API',c:'#5b9cff',t:[7.3,5.0],o:[1537,947],cost:-37.0,peak:[9631,2392],acc:1.4,
+  q:{gsm8k:[96.7,98.7,0],gpqa:[72.2,77.3,1],mmlu:[94.5,93.5,0],mgsm:[96.0,94.7,0],humaneval:[95.1,93.9,0],ifeval:[86.0,91.0,1],mtbench:null,a2a:[100,100,0]}},
+ {n:'Qwen3 235B',s:'Open, via API',c:'#38e4d4',t:[38.8,14.8],o:[990,458],cost:-52.1,peak:[13199,2658],acc:-4.0,
+  q:{gsm8k:[95.3,91.3,0],gpqa:[69.2,62.1,-1],mmlu:[89.0,86.0,0],mgsm:[88.7,83.3,-1],humaneval:[93.9,90.2,0],ifeval:[86.0,85.0,0],mtbench:null,a2a:[83.3,80.0,0]}},
+ {n:'Qwen3 4B',s:'Open, local',c:'#f5b84a',t:[14.5,3.0],o:[1521,356],cost:null,peak:[13618,2995],acc:-3.7,
+  q:{gsm8k:[93.3,90.7,0],gpqa:[57.6,46.5,-1],mmlu:[79.5,78.5,0],mgsm:[70.7,69.3,0],humaneval:[81.1,71.3,-1],ifeval:[82.5,86.0,0],mtbench:null,a2a:[56.7,98.3,1]}}];
+const BM=[['gsm8k','Math','GSM8K'],['gpqa','Graduate science','GPQA Diamond'],['mmlu','Knowledge','MMLU'],['mgsm','Multilingual math','MGSM'],['humaneval','Coding','HumanEval'],['ifeval','Instruction following','IFEval']];
+const pct=v=>(v>0?'+':'')+v.toFixed(0)+'%',k1=v=>v>=1000?(v/1000).toFixed(1)+'k':String(v);
+{
+  const hd=`<thead><tr><th></th>${M.map(m=>`<th>${m.n}<small>${m.s}</small></th>`).join('')}</tr></thead>`;
+  const row=(lab,sub,f)=>`<tr><th>${lab}<small>${sub}</small></th>${M.map(f).join('')}</tr>`;
+  const grp=t=>`<tr class="grp"><th colspan="${M.length+1}">${t}</th></tr>`;
+  const qcell=(m,k,u)=>{const v=m.q[k];if(!v)return'<td class="na"><b>Not yet judged</b></td>';return`<td class="${v[2]>0?'up':v[2]<0?'dn':''}"><b>${v[1].toFixed(1)}${u}</b><small>from ${v[0].toFixed(1)}${u}</small></td>`};
+  let b=grp('Efficiency');
+  b+=row('Output tokens','Mean per task',m=>`<td><b>${pct((m.o[1]/m.o[0]-1)*100)}</b><small>${m.o[0]} → ${m.o[1]}</small></td>`);
+  b+=row('Time to full answer','Mean per task',m=>`<td><b>${m.t[1].toFixed(1)} s</b><small>from ${m.t[0].toFixed(1)} s</small></td>`);
+  b+=row('Cost per task','Provider pricing',m=>m.cost==null?'<td class="na"><b>Runs locally</b></td>':`<td><b>${pct(m.cost)}</b></td>`);
+  b+=row('Largest request','Long chats, tokens',m=>`<td><b>${k1(m.peak[1])}</b><small>from ${k1(m.peak[0])}</small></td>`);
+  b+=grp('Accuracy');
+  for(const [k,l,s] of BM)b+=row(l,s,m=>qcell(m,k,'%'));
+  b+=grp('Chat and agents');
+  b+=row('Open-ended chat','MT-Bench, 1 to 10',m=>qcell(m,'mtbench',''));
+  b+=row('Agent hand-off','Brief between two calls',m=>qcell(m,'a2a','%'));
+  $('#btab').innerHTML=hd+'<tbody>'+b+'</tbody>';
+
+  const D=[['Claude Sonnet 5.5','Terse directives','−9%',[79,83,88,75,79]],['GPT-6.2 Sol','Pseudo-code','−8%',[83,83,83,92,83]],['Gemini 4 Neon','ASCII line','−11%',[100,100,100,96,96]],
+   ['Gemma 4 12B','Pseudo-code','−5%',[71,62,96,100,92]],['DeepSeek V4.1 Flash','Plain prose','none',[96,96,96,92,100]],['Qwen3 235B','Plain prose','none',[75,62,83,83,88]],['Qwen3 4B','Plain prose','none',[58,58,88,88,92]]];
+  $('#dtab').innerHTML='<thead><tr><th>Model</th><th>Symbolic line</th><th>ASCII line</th><th>Terse</th><th>Pseudo-code</th><th>Prose</th><th>Assigned</th></tr></thead><tbody>'+
+   D.map(([n,a,sv,p])=>`<tr><th>${n}</th>${p.map(v=>`<td><b>${v}%</b></td>`).join('')}<td><b>${a}</b><small>input ${sv}</small></td></tr>`).join('')+'</tbody>';
+  const T=[['Claude Sonnet 5.5',208617,100,'Search + code',5789,100],['GPT-6.2 Sol',72564,100,'Search + code',2142,93],['Gemini 4 Neon',159493,100,'Search',8382,100],['Qwen3 235B',293368,79,'Search + code',8092,71],['Qwen3 4B',null,0,'Search',13490,36]];
+  $('#ttab').innerHTML='<thead><tr><th>Model</th><th>Load every definition</th><th>Best mode</th><th>Tokens</th><th>Fewer</th></tr></thead><tbody>'+
+   T.map(([n,a,as,m,b,bs])=>`<tr><th>${n}</th>${a?`<td><b>${a.toLocaleString('en-US')}</b><small>${as}% solved</small></td>`:'<td class="na"><b>Does not fit</b><small>16k context</small></td>'}<td><b>${m}</b><small>${bs}% solved</small></td><td><b>${b.toLocaleString('en-US')}</b></td><td><b>${a?Math.round(a/b)+'×':'Only mode that runs'}</b></td></tr>`).join('')+'</tbody>';
+}
+
+/* chart 1: accuracy vs time, tabbed, animated */
+const c1={k:0,p:1,from:null};
+$('#c1tabs').innerHTML=BM.map(([k,l,s],i)=>`<button role="tab" aria-selected="${!i}" data-i="${i}">${l}: ${s}</button>`).join('')+`<span class="cnt" id="c1cnt">1 / ${BM.length}</span>`;
+$('#c1leg').innerHTML=M.map(m=>`<span><i style="background:${m.c}"></i>${m.n}</span>`).join('');
+function c1geo(k){
+  const svg=$('#c1svg'),W=svg.clientWidth||800,H=Math.max(300,Math.min(440,W*.55)),L=46,R=W-16,T=20,B=H-44;
+  const vals=M.flatMap(m=>[m.q[k][0],m.q[k][1]]),lo=Math.max(0,Math.floor((Math.min(...vals)-4)/5)*5),hi=Math.min(100,Math.ceil((Math.max(...vals)+2)/5)*5);
+  const x=t=>L+(Math.log(t)-Math.log(2))/(Math.log(50)-Math.log(2))*(R-L),y=v=>B-(v-lo)/(hi-lo)*(B-T);
+  return{svg,W,H,L,R,T,B,lo,hi,x,y,pts:M.map(m=>({x0:x(m.t[0]),y0:y(m.q[k][0]),x1:x(m.t[1]),y1:y(m.q[k][1])}))};
+}
+function c1draw(e){
+  const g=c1geo(BM[c1.k][0]),{svg,W,H,L,R,T,B,lo,hi}=g;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';
+  let s='';const step=(hi-lo)<=20?5:10;
+  for(let v=lo;v<=hi;v+=step)s+=`<line x1="${L}" x2="${R}" y1="${g.y(v)}" y2="${g.y(v)}" stroke="rgba(160,190,230,.1)"/><text x="${L-8}" y="${g.y(v)}" text-anchor="end" dominant-baseline="middle" fill="#62748a" font-size="12" font-family="Geist Mono, monospace">${v}</text>`;
+  for(const t of [2,5,10,20,50])s+=`<text x="${g.x(t)}" y="${B+20}" text-anchor="middle" fill="#62748a" font-size="12" font-family="Geist Mono, monospace">${t}</text>`;
+  s+=`<text x="${(L+R)/2}" y="${H-4}" text-anchor="middle" fill="#8b9db3" font-size="12.5" font-family="Geist, sans-serif">Seconds to full answer (log scale)</text><text x="12" y="${(T+B)/2}" transform="rotate(-90 12 ${(T+B)/2})" text-anchor="middle" fill="#8b9db3" font-size="12.5" font-family="Geist, sans-serif">Score (%)</text>`;
+  g.pts.forEach((p,i)=>{
+    const f=c1.from?c1.from[i]:{x0:p.x0,y0:p.y0,x1:p.x0,y1:p.y0},lerp=(a,b)=>a+(b-a)*e;
+    const x0=lerp(f.x0,p.x0),y0=lerp(f.y0,p.y0),x1=lerp(f.x1,p.x1),y1=lerp(f.y1,p.y1),c=M[i].c;
+    s+=`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${c}" stroke-width="2" opacity=".75"/><circle cx="${x0}" cy="${y0}" r="5" fill="#04070f" stroke="${c}" stroke-width="2"/><circle cx="${x1}" cy="${y1}" r="6.5" fill="${c}" style="filter:drop-shadow(0 0 6px ${c})"/>`;
+  });
+  svg.innerHTML=s;
+}
+function c1anim(fromPts){
+  c1.from=fromPts;if(RM){c1draw(1);return}
+  const t0=performance.now(),D=1100;const st=now=>{const k=Math.min(1,(now-t0)/D),e=1-(1-k)**3;c1draw(e);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st);
+}
+function c1set(i){const old=c1geo(BM[c1.k][0]).pts;c1.k=i;$('#c1t').textContent=BM[i][2];$('#c1cnt').textContent=(i+1)+' / '+BM.length;$$('#c1tabs button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));c1anim(old)}
+$('#c1tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)c1set(+b.dataset.i)});
+$('#c1tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const i=(c1.k+(e.key==='ArrowRight'?1:BM.length-1))%BM.length;c1set(i);$$('#c1tabs button')[i].focus()}});
+$('#c1t').textContent=BM[0][2];
+
+/* chart 2: change with HDIP, tabbed bars */
+const C2=[['Output tokens','Change per task, %',m=>(m.o[1]/m.o[0]-1)*100,100,'%'],['Time to full answer','Change per task, %',m=>(m.t[1]/m.t[0]-1)*100,100,'%'],['Cost per task','Change per task, %',m=>m.cost,100,'%'],['Accuracy','Mean change over six exact-answer benchmarks, points',m=>m.acc,10,' pts']];
+let c2k=0;
+$('#c2tabs').innerHTML=C2.map((c,i)=>`<button role="tab" aria-selected="${!i}" data-i="${i}">${c[0]}</button>`).join('')+`<span class="cnt" id="c2cnt">1 / ${C2.length}</span>`;
+$('#c2bars').innerHTML=M.map(m=>`<div class="r"><span>${m.n}</span><div class="t"><i style="left:50%;width:0;background:${m.c}"></i></div><span class="v">—</span></div>`).join('');
+function c2draw(show){
+  const [t,s,f,sc,u]=C2[c2k];$('#c2t').textContent=t;$('#c2s').textContent=s;$('#c2cnt').textContent=(c2k+1)+' / '+C2.length;
+  $$('#c2tabs button').forEach((b,j)=>b.setAttribute('aria-selected',j===c2k));
+  $$('#c2bars .r').forEach((r,i)=>{const v=f(M[i]),bar=r.querySelector('i');
+    if(v==null){bar.style.width='0';bar.style.left='50%';r.querySelector('.v').textContent='local';return}
+    const w=show?Math.min(50,Math.abs(v)/sc*50):0;bar.style.width=w+'%';bar.style.left=(v<0?50-w:50)+'%';
+    r.querySelector('.v').textContent=(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(u==='%'?0:1)+u});
+}
+$('#c2tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){c2k=+b.dataset.i;c2draw(true)}});
+
+/* chart 3: long chat peaks */
+const mx=Math.max(...M.map(m=>m.peak[0]));
+$('#c3bars').innerHTML=M.map(m=>`<div class="r"><span>${m.n}</span><div class="t"><i class="a" style="left:0;width:0;background:#3a4a60"></i><i class="b" style="left:0;width:0;background:${m.c}"></i></div><span class="v">${k1(m.peak[1])} <span style="color:#62748a">/ ${k1(m.peak[0])}</span></span></div>`).join('');
+function c3draw(){$$('#c3bars .r').forEach((r,i)=>{const m=M[i];r.querySelector('.a').style.width=(m.peak[0]/mx*100)+'%';setTimeout(()=>r.querySelector('.b').style.width=(m.peak[1]/mx*100)+'%',RM?0:500)})}
+
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;rio.unobserve(e.target);
+  if(e.target.id==='c1')c1anim(null);if(e.target.id==='c2')c2draw(true);if(e.target.id==='c3')c3draw()}),{threshold:.35});
+['#c1','#c2','#c3'].forEach(s=>rio.observe($(s)));
+const c1ro=new ResizeObserver(()=>c1draw(1));c1ro.observe($('#c1svg'));
+
+/* video illustrations */
+function player(root,dur,render){
+  let t=0,on=false,last=0;const prog=root.querySelector('.prog i'),tc=root.querySelector('.tc'),btn=root.querySelector('.play');
+  const icon=p=>btn.innerHTML=`<svg viewBox="0 0 24 24"><path d="${p?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4v16l13-8z'}"/></svg>`;
+  const fmt=s=>'0:'+String(Math.floor(s)).padStart(2,'0');
+  const show=()=>{render(t);prog.style.width=(t/dur*100)+'%';tc.textContent=fmt(t)+' / '+fmt(dur)};
+  const loop=now=>{if(!on)return;t+=(now-last)/1000;last=now;if(t>=dur)t=0;show();requestAnimationFrame(loop)};
+  const play=()=>{if(on)return;on=true;root.classList.add('playing');icon(1);last=performance.now();requestAnimationFrame(loop)};
+  const pause=()=>{on=false;icon(0)};
+  root.querySelector('.big').addEventListener('click',play);btn.addEventListener('click',()=>on?pause():play());
+  root.querySelector('.prog').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();t=(e.clientX-r.left)/r.width*dur;show()});
+  const vio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&on)pause();else if(e.isIntersecting&&!RM&&!root.dataset.seen){root.dataset.seen=1;play()}}),{threshold:.5});
+  vio.observe(root);t=RM?dur*.95:0;show();
+}
+const SAY=[['Hi! Hope you\'re well. ',1],['Could you possibly ',1],['summarise the quarterly report ',0],['for our executives? ',0],['Bullet points would be great, ',0],['five at most, ',0],['and please go easy on the jargon. ',0],['Thanks so much!',1]];
+$('#v1say').innerHTML=SAY.map(([w])=>`<s>${w}</s>`).join('');
+player($('#vid1'),12,t=>{
+  const ss=$$('#v1say s'),full=SAY.map(x=>x[0]).join(''),n=Math.min(full.length,Math.floor(t/3*full.length));
+  let acc=0;ss.forEach((s,i)=>{const w=SAY[i][0],vis=Math.max(0,Math.min(w.length,n-acc));s.textContent=w.slice(0,vis);acc+=w.length;s.classList.toggle('cut',SAY[i][1]&&t>4)});
+  $('#v1line').classList.toggle('on',t>6);$('#v1dial').classList.toggle('on',t>9);
+  $('#v1in').textContent=t<4?'as written':t<6?'filler removed':'one instruction line';$('#v1out').textContent=t>6?'at most 5 bullets':'unstated';
+});
+player($('#vid2'),12,t=>{
+  const turn=Math.min(38,Math.floor(t/10*38)),cap=8192;
+  const a=turn>=7?cap:Math.min(cap,1600+turn*940),b=turn>=38?cap:Math.min(cap*.97,600+(turn%8)*480+turn*140);
+  $('#v2turn').textContent=turn>=7?`Turn ${turn} · as shipped is full at turn 7`:`Turn ${turn}`;
+  $('#v2a').style.width=(a/cap*100)+'%';$('#v2b').style.width=(b/cap*100)+'%';
+  $('#v2av').textContent=turn>=7?'full':k1(a);$('#v2bv').textContent=turn>=38?'full':k1(b);
+});
+
+/* estimator */
+const S=[{id:'code',n:'Claude Code',via:'App, local endpoint',st:'pv',what:'Agent loops resend history and tool output on every call: old tool output trimmed, earlier turns compacted, an output budget per task.',on:1},
+ {id:'cursor',n:'Cursor',via:'Coming',st:'pl',what:'Planned alongside Claude Code; not in the totals yet.',on:0},
+ {id:'api',n:'Your own agents',via:'App, local endpoint',st:'pv',what:'OpenAI- and Anthropic-style APIs: shorter history on every call and stable, cache-friendly instructions.',on:1},
+ {id:'a2a',n:'Agent to agent',via:'Research',st:'rs',what:'Dense messages between agents, then latent exchange on open models. Not in the totals.',on:0},
+ {id:'local',n:'Local models',via:'App',st:'pv',what:'Ollama and LM Studio. Where our benchmarks ran, so the closest match to these numbers.',on:1},
+ {id:'web',n:'ChatGPT, Claude, Gemini',via:'Browser extension',st:'pv',what:'Right-sized answers with no preamble, filler trimmed, long chats carried into a fresh one as a summary.',on:0}];
+const SL={pv:'Preview',pl:'Planned',rs:'Research'};
+let sv={};try{sv=JSON.parse(localStorage.getItem('hdip-est3')||'{}')}catch(e){}
+$('#where').innerHTML=S.map(s=>`<label class="chip"><input type="checkbox" id="w-${s.id}" ${(sv.w?sv.w.includes(s.id):s.on)?'checked':''}><span>${s.n}</span></label>`).join('');
+for(const k of ['model','msgs','wait','style','spend'])if(sv[k]!=null)$('#'+k).value=sv[k];
+const fT=h=>h<1?Math.round(h*60)+' min':h<10?h.toFixed(1)+' h':Math.round(h)+' h';
+const fN=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e3?Math.round(n/1e3)+'k':String(Math.round(n));
+const fD=n=>'$'+Math.round(n).toLocaleString('en-US');
+function calc(){
+  const msgs=+$('#msgs').value,wait=+$('#wait').value,p=+$('#style').value,spend=Math.max(0,+$('#spend').value||0);
+  for(const r of $$('input[type=range]'))r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%');
+  const w=S.filter(s=>$('#w-'+s.id).checked),live=w.filter(s=>s.st==='pv').length;
+  $('#msgsv').textContent=msgs;$('#waitv').textContent=wait+' s';
+  const E=[[.305,.349,.359,.706],[.095,.074,.209,.547],[.314,.286,.334,.727],[.342,.314,.370,.752],[.469,.619,.521,.799],[.645,.795,null,.780]][+$('#model').value];
+  const tR=E[1],kR=E[0]*(1-p)+E[3]*p,n=msgs*30,tpm=800*(1-p)+6000*p,h=n*wait*tR/3600,k=n*tpm*kR,one=(v,f)=>live?f(v):'—';
+  $('#o-time').textContent=one(h,fT);$('#o-tok').textContent=one(k,fN);
+  if(spend>0&&E[2]!=null){$('#o-money').textContent=live?fD(spend*E[2]):'—';$('#o-money-l').textContent='off your API bill a month'}
+  else if(E[2]==null){$('#o-money').textContent='$0';$('#o-money-l').textContent='bill: it runs on your own machine'}
+  else{const m=kR/(1-kR);$('#o-money').textContent=live?'+'+Math.round(m*100)+'%':'—';$('#o-money-l').textContent='more work from the same token budget'}
+  $('#o-where').innerHTML=w.length?w.map(s=>`<li><b>${s.n}</b><span class="st ${s.st}">${SL[s.st]}</span><small>${s.via}. ${s.what}</small></li>`).join(''):'<li><small>Pick where you use AI to see where the savings come from.</small></li>';
+  try{localStorage.setItem('hdip-est3',JSON.stringify({w:w.map(s=>s.id),msgs,wait,style:p,spend,model:$('#model').value}))}catch(e){}
+}
+$('#f').addEventListener('input',calc);$('#f').addEventListener('change',calc);calc();
+$$('[data-msg]').forEach(b=>b.addEventListener('click',()=>{$('#'+b.dataset.msg).textContent='Not available yet. This button will link to the installer or store listing once it is published.'}));
+
+/* routing */
+function route(){
+  const h=location.hash.slice(1),r=h==='research';
+  $('#v-home').hidden=r;$('#v-research').hidden=!r;
+  if(r)$('#n-res').setAttribute('aria-current','page');else $('#n-res').removeAttribute('aria-current');
+  if(r||!h||h==='top')scrollTo(0,0);else{const el=document.getElementById(h);if(el)el.scrollIntoView()}
+  resize();drawMap();
+}
+addEventListener('hashchange',route);
+$$('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(location.hash!=='#research')location.hash='research';setTimeout(()=>document.getElementById(a.dataset.go).scrollIntoView({behavior:RM?'auto':'smooth'}),40)}));
+route();
+}
+</script>
+</body>
+</html>
